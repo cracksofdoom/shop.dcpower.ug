@@ -1,69 +1,32 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { CATEGORIES } from '@/lib/catalog/category'
+import { getAllProducts } from '@/lib/catalog/data'
+import { ProductCard } from '@/components/product-card'
 
-export default function Home() {
+const organization = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'DC Power Uganda', url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shop.dcpower.ug' }).replace(/</g, '\\u003c')
+const website = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'DC Power Uganda', url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shop.dcpower.ug', potentialAction: { '@type': 'SearchAction', target: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shop.dcpower.ug'}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }).replace(/</g, '\\u003c')
+
+export default async function HomePage() {
+  const products = await getAllProducts()
+  const active = products.filter((product) => product.active)
+  const featured = active.filter((product) => product.featured).slice(0, 4)
+  const newest = [...active].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4)
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+    <main id="main-content">
+      <section className="hero"><div className="site-width hero__content"><div className="hero__copy"><p className="eyebrow eyebrow--light">POWER YOUR NEXT MOVE</p><h1>Energy that works<br /><em>for your world.</em></h1><p>Explore dependable solar products for homes, businesses and the people building a brighter future across Uganda.</p><div className="hero__actions"><Link href="/search" className="button button--light">Shop all products <span aria-hidden="true">→</span></Link><Link href="/contact" className="button button--outline-light">Get expert advice</Link></div><div className="hero__proof"><span><b>01</b> Quality solar equipment</span><span><b>02</b> Practical support</span><span><b>03</b> Delivery across Uganda</span></div></div><div className="hero__graphic" aria-hidden="true"><div className="sun"/><div className="orbit orbit--one"/><div className="orbit orbit--two"/><div className="solar-panel"><div className="panel-glow"/><div className="panel-grid"/><div className="panel-leg"/></div><div className="hero-stamp"><span>DC</span><small>POWER<br />UGANDA</small></div></div></div></section>
+      <section className="trust-strip"><div className="site-width trust-strip__inner"><span><i>✓</i> Solar and power equipment</span><span><i>✓</i> Clear product information</span><span><i>✓</i> Support for your project</span><span><i>✓</i> Delivery details confirmed after order</span></div></section>
+
+      <section className="section site-width category-section"><div className="section-heading"><div><p className="eyebrow">FIND WHAT YOU NEED</p><h2>Shop by category</h2></div><Link href="/search" className="text-link">Browse the full catalogue <span aria-hidden="true">→</span></Link></div><div className="category-grid">{CATEGORIES.map((category, index) => <Link className="category-tile" key={category.slug} href={`/c/${category.slug}`} prefetch={false}><span className="category-tile__number">0{index + 1}</span><span className="category-tile__icon" aria-hidden="true">{['◈', '☼', '↟', '✳', '▰', '⌂', '◫', 'ϟ', '⌁'][index]}</span><span className="category-tile__label">{category.label}</span><span className="category-tile__arrow" aria-hidden="true">↗</span></Link>)}</div></section>
+
+      {featured.length > 0 && <section className="section section--muted"><div className="site-width"><div className="section-heading"><div><p className="eyebrow">CHOSEN FOR YOU</p><h2>Featured products</h2></div><Link href="/search" className="text-link">View all products <span aria-hidden="true">→</span></Link></div><div className="product-grid">{featured.map((product) => <ProductCard key={product.id} product={product} />)}</div></div></section>}
+
+      <section className="project-band"><div className="site-width project-band__inner"><div><p className="eyebrow eyebrow--light">BUILT AROUND YOUR NEEDS</p><h2>Good power starts with<br />the right equipment.</h2><p>From a single light to a complete solar setup, find the components that fit your space and your plans.</p></div><Link href="/contact" className="button button--light">Talk to our team <span aria-hidden="true">→</span></Link><div className="project-band__lines" aria-hidden="true"/></div></section>
+
+      {newest.length > 0 && <section className="section site-width"><div className="section-heading"><div><p className="eyebrow">FRESH FROM THE CATALOGUE</p><h2>Recently added</h2></div><Link href="/search" className="text-link">Explore all products <span aria-hidden="true">→</span></Link></div><div className="product-grid">{newest.map((product) => <ProductCard key={product.id} product={product} />)}</div></section>}
+
+      <section className="service-section"><div className="site-width service-grid"><div><span className="service-icon">↗</span><p className="eyebrow">DELIVERY</p><h2>Power, delivered.</h2><p>We help get your order moving, wherever your project is in Uganda.</p><Link href="/delivery" className="text-link">Delivery information <span aria-hidden="true">→</span></Link></div><div><span className="service-icon">◇</span><p className="eyebrow">PRODUCT SUPPORT</p><h2>Make a confident choice.</h2><p>Get practical guidance on products, compatibility and your solar setup.</p><Link href="/contact" className="text-link">Talk to our team <span aria-hidden="true">→</span></Link></div><div><span className="service-icon">✓</span><p className="eyebrow">AFTER SALES</p><h2>Here when you need us.</h2><p>Read about product warranty and how our support can help.</p><Link href="/warranty" className="text-link">Warranty information <span aria-hidden="true">→</span></Link></div></div></section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organization }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: website }} />
+    </main>
+  )
 }
