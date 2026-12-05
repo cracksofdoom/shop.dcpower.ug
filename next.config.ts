@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
       { source: "/cart", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/checkout", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/search", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/c/:category/:refine*", headers: [{ key: "Cache-Control", value: "public, s-maxage=600, stale-while-revalidate=600" }] },
+      { source: "/c/:category", headers: [{ key: "Cache-Control", value: "public, s-maxage=600, stale-while-revalidate=600" }] },
       { source: "/account/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/order/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/documents/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },

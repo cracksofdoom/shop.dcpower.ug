@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DC Power Uganda storefront
 
-## Getting Started
+Next.js storefront for the DC Power Shop API. The API remains the source of truth for products, inventory, orders, customer accounts and documents.
 
-First, run the development server:
+## Local development
+
+1. Copy `.env.example` to `.env` and set `API_BASE_URL` to the Rust API URL.
+2. Set random values for `ORDER_KEY_SECRET` and `REVALIDATE_HMAC_SECRET` before exercising guest checkout or the product revalidation route.
+3. Start the app:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The default API URL is `http://localhost:5000`. Public catalog pages load product data from the API; a working API connection is needed to prerender the storefront during `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run api:types:check
+npm run typecheck
+npm run lint
+npm run build
+npm run start
+```
 
-## Learn More
+`npm run start` runs the generated standalone Node server. Configure `NEXT_PUBLIC_SITE_URL` for canonical links and `NEXT_PUBLIC_WHATSAPP_NUMBER` to show the WhatsApp contact action. The shop/API/image domains and CDN rules should be confirmed before deployment.
 
-To learn more about Next.js, take a look at the following resources:
+## Main routes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `/` home and featured catalog
+- `/c/{category}` categories, with path-based sort and stock refinements
+- `/p/{slug}` product details and add to cart
+- `/search?q=...` search and `/search/suggest?q=...` suggestions
+- `/cart`, `/checkout`, `/order/{id}` guest checkout using cash on delivery
+- `/account/*` customer sign-in, orders, invoices and receipts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Environment variable names and defaults are listed in `.env.example`. Deployment and approved business/legal copy are recorded in `docs/ssr/decisions.md`.

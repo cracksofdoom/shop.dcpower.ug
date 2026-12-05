@@ -8,22 +8,18 @@ import { parseRefinements } from '@/lib/catalog/refine'
 import { brandSlug } from '@/lib/catalog/refine'
 import { ProductCard } from '@/components/product-card'
 
-type Props = { params: Promise<{ category: string; refine?: string[] }> }
+type Props = { params: Promise<{ category: string; refine: string[] }> }
 const PER_PAGE = 24
 
-export async function generateStaticParams() {
-  return CATEGORIES.map(({ slug }) => ({ category: slug }))
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { category: slug, refine = [] } = await params
+  const { category: slug, refine } = await params
   const category = slugToCategory(slug)
   if (!category) return { title: 'Category not found' }
   return { title: category.label, description: category.description, alternates: { canonical: `/c/${slug}` }, ...(refine.length > 1 ? { robots: { index: false, follow: true } } : {}) }
 }
 
 async function CategoryContent({ params }: Props) {
-  const { category: slug, refine: refineSegments = [] } = await params
+  const { category: slug, refine: refineSegments } = await params
   const category = slugToCategory(slug)
   if (!category) notFound()
   const filters = parseRefinements(refineSegments)
