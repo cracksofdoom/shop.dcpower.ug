@@ -17,23 +17,34 @@ export async function placeOrder(formData: FormData) {
   const phone = String(formData.get('customer_phone') ?? '').trim()
   const address = String(formData.get('delivery_address') ?? '').trim()
   const normalizedPhone = phone.replace(/[\s()-]/g, '').replace(/^\+?256/, '0')
-  if (customerName.length < 2 || customerName.length > 120 || address.length < 5 || address.length > 500 || !/^07\d{8}$/.test(normalizedPhone) || (customerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))) redirect('/checkout?error=details')
+  if (customerName.length < 2 || customerName.length > 120 || address.length < 5 || address.length > 500 || /[\u0000-\u001f\u007f]/.test(customerName + address) || !/^07\d{8}$/.test(normalizedPhone) || (customerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))) redirect('/checkout?error=details')
   const token = jar.get('customer-session')?.value
-  const { data, response } = await api.POST('/api/v1/orders', {
-    params: { header: { 'Idempotency-Key': idempotencyKey } },
-    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-    body: {
-      customer_name: customerName,
-      ...(customerEmail ? { customer_email: customerEmail } : {}),
-      customer_phone: normalizedPhone,
-      delivery_address: address,
-      payment_method: 'cash_on_delivery',
-      items: Object.entries(items).map(([product_id, quantity]) => ({ product_id, quantity })),
-    },
-  })
-  if (!data) redirect(`/checkout?error=${response.status >= 500 ? 'unavailable' : 'order'}`)
+  jar.set('checkout-key', idempotencyKey, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 60 * 30 })
+  let result
+  try {
+    result = await api.POST('/api/v1/orders', {
+      params: { header: { 'Idempotency-Key': idempotencyKey } },
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      body: {
+        customer_name: customerName,
+        ...(customerEmail ? { customer_email: customerEmail } : {}),
+        customer_phone: normalizedPhone,
+        delivery_address: address,
+        payment_method: 'cash_on_delivery',
+        items: Object.entries(items).map(([product_id, quantity]) => ({ product_id, quantity })),
+      },
+    })
+  } catch {
+    redirect('/checkout?error=unavailable')
+  }
+  const { data, response } = result
+  if (!data) {
+    if (response.status < 500) jar.delete('checkout-key')
+    redirect(`/checkout?error=${response.status >= 500 ? 'unavailable' : 'order'}`)
+  }
   const order = data.data
   jar.set(`order-${order.id}`, sealOrderKey(order.id, idempotencyKey), { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: `/order/${order.id}`, maxAge: 60 * 60 * 24 * 30 })
+  jar.delete('checkout-key')
   jar.delete('cart')
   redirect(`/order/${order.id}`)
 }

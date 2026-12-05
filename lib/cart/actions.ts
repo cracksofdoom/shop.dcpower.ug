@@ -9,6 +9,7 @@ const cookieOptions = { httpOnly: false, sameSite: 'lax' as const, secure: proce
 
 async function save(items: Record<string, number>) {
   const jar = await cookies()
+  jar.delete('checkout-key')
   const value = serializeCart(items)
   if (value) jar.set('cart', value, cookieOptions)
   else jar.delete('cart')

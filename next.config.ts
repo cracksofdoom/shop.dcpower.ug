@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const buildId = process.env.GIT_SHA ?? process.env.NEXT_PUBLIC_BUILD_ID ?? "shop-v1";
+const scriptPolicy = process.env.NODE_ENV === "development" ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -26,7 +27,7 @@ const nextConfig: NextConfig = {
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-        { key: "Content-Security-Policy", value: "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },
+        { key: "Content-Security-Policy", value: `default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; ${scriptPolicy}; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'` },
       ] },
       { source: "/cart", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/checkout", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
