@@ -431,7 +431,7 @@ export interface paths {
     put?: never;
     /**
      * Create order
-     * @description Place a guest order or send a customer JWT to associate it with the signed-in account. Returns an order number and automatically issues a PDF invoice.
+     * @description Place a guest order or send a customer JWT to associate it with the signed-in account. Returns an order number and automatically issues a PDF invoice. Mobile money (`mtn` or `airtel`) orders start as `pending_payment`; no prompt is sent until the customer calls POST /api/v1/orders/{id}/payment with the number to charge.
      */
     post: operations['post_api_v1_orders'];
     delete?: never;
@@ -454,6 +454,26 @@ export interface paths {
     get: operations['get_api_v1_orders_id'];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/orders/{id}/payment': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Pay order with mobile money
+     * @description Public. Sends an MTN or Airtel mobile money prompt for the order total to the number entered; the customer approves it on their phone and the order is confirmed when MarzPay reports success (poll GET /api/v1/orders/{id} for `payment_status`). Authorize with `X-Order-Key` (the checkout idempotency UUID) or a customer bearer token for an order on that account. Allowed while the order is `pending_payment` and its payment is `pending` or `failed`; a `processing` payment is first re-checked with the provider. Returns 202 when a prompt is sent and 200 if the order is already paid. 409 for cash on delivery, cancelled or in-progress payments; 429 after 5 prompts for the same order within 15 minutes.
+     */
+    post: operations['post_api_v1_orders_id_payment'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1229,6 +1249,8 @@ export interface components {
       total_ugx: number;
       provider_reference: string | null;
       provider_transaction_id: string | null;
+      /** @description Mobile money number the latest payment prompt was sent to (E.164) */
+      payment_phone: string | null;
       /** Format: date-time */
       created_at: string;
       /** Format: date-time */
@@ -1373,6 +1395,10 @@ export interface components {
           uuid: string;
         };
       };
+    };
+    PayOrderInput: {
+      /** @description MTN or Airtel Uganda number to charge, e.g. 0772123456 or +256772123456. The network is detected from the number. */
+      phone_number: string;
     };
   };
   responses: never;
@@ -2351,6 +2377,63 @@ export interface operations {
     responses: {
       /** @description Success */
       200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            data: components['schemas']['OrderDetail'];
+          };
+        };
+      };
+      /** @description Error */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  post_api_v1_orders_id_payment: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Checkout idempotency UUID; not needed when a customer bearer token is sent */
+        'X-Order-Key'?: string;
+      };
+      path: {
+        /** @description id path value */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        /**
+         * @example {
+         *       "phone_number": "0772123456"
+         *     }
+         */
+        'application/json': components['schemas']['PayOrderInput'];
+      };
+    };
+    responses: {
+      /** @description Order already paid */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            data: components['schemas']['OrderDetail'];
+          };
+        };
+      };
+      /** @description Payment prompt sent */
+      202: {
         headers: {
           [name: string]: unknown;
         };

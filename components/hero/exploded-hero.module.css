@@ -1,0 +1,400 @@
+/*
+ * Exploded view of a solar panel, drawn in CSS 3D.
+ * --e  explode amount, 0 = assembled, 1 = fully apart
+ * --tx --ty  tilt in degrees, driven by the pointer
+ * Without JavaScript the panel runs a one-time intro and rests fully exploded.
+ */
+@property --e {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+@property --tx {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --ty {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--brand-ink);
+  color: #fff;
+}
+/* Blueprint grid, fading out toward the edges. Static, no animation. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 30%, transparent 80%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  right: 6%;
+  top: 50%;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(213, 237, 96, 0.16), transparent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 600px;
+}
+
+.copy {
+  padding-block: 64px;
+  max-width: 560px;
+}
+.title {
+  margin: 0 0 20px;
+  font-size: clamp(2.5rem, 5.1vw, 4.4rem);
+  font-weight: 720;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.title em {
+  display: block;
+  font-style: normal;
+  font-weight: 460;
+  color: var(--lime);
+}
+.lead {
+  margin: 0;
+  max-width: 470px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #cddfd7;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: #b6cbc2;
+}
+.proof b {
+  margin-right: 4px;
+  font-size: 10px;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.figure {
+  position: relative;
+  margin: 0;
+}
+
+/* ---- Stage ---------------------------------------------------------- */
+.stage {
+  --e: 1;
+  --tx: 0;
+  --ty: 0;
+  --rx: calc((56 + var(--tx)) * 1deg);
+  --rz: calc((-38 + var(--ty)) * 1deg);
+  --gap: 50px;
+  --scale: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 540px;
+  perspective: 1600px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: intro 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+.stage[data-dragging] {
+  cursor: grabbing;
+}
+@keyframes intro {
+  from {
+    --e: 0;
+  }
+  to {
+    --e: 1;
+  }
+}
+
+.stack {
+  position: relative;
+  width: 300px;
+  height: 196px;
+  transform-style: preserve-3d;
+  transform: translateX(-104px) scale(var(--scale)) rotateX(var(--rx)) rotateZ(var(--rz));
+}
+.stage[data-live] .stack {
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  transform: translateZ(calc((var(--d) - 3) * (3px + var(--e) * var(--gap))));
+}
+
+.frame {
+  border: 7px solid;
+  border-color: #e3ebe8 #9fb1ab #8a9c96 #c9d5d1;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.glass {
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.06) 36%,
+    rgba(255, 255, 255, 0.02) 62%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+}
+.eva {
+  inset: 7px;
+  border: 1px dashed rgba(236, 246, 240, 0.4);
+  background: rgba(236, 246, 240, 0.09);
+}
+.cells {
+  inset: 9px;
+  border-radius: 3px;
+  background-color: #13284a;
+  background-image:
+    linear-gradient(90deg, rgba(214, 228, 245, 0.55) 1.5px, transparent 1.5px),
+    linear-gradient(rgba(214, 228, 245, 0.55) 1.5px, transparent 1.5px),
+    repeating-linear-gradient(90deg, transparent 0 6px, rgba(200, 214, 232, 0.14) 6px 7px),
+    linear-gradient(135deg, #24467a, #0e1c37 70%);
+  background-size:
+    12.5% 100%,
+    100% 20%,
+    100% 100%,
+    100% 100%;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 0 46px rgba(94, 150, 255, 0.22);
+}
+.backsheet {
+  inset: 7px;
+  border: 1px solid #fff;
+  background: linear-gradient(135deg, #f6f9f7, #d6e0dc);
+}
+.junction::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  width: 66px;
+  height: 34px;
+  translate: -50% 0;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #2a3633, #151d1b);
+  box-shadow:
+    inset 3px 0 0 var(--lime),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.ground {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+  opacity: calc(0.55 - var(--e) * 0.2);
+  transform: translateZ(calc(-3 * (3px + var(--e) * var(--gap)) - 28px));
+}
+
+/* Labels: counter-rotated so they face the viewer, anchored at each layer's right edge. */
+.label {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  transform: rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1)) translateY(-50%);
+  opacity: clamp(0, calc((var(--e) - 0.5) * 2.4), 1);
+  pointer-events: none;
+}
+.leader {
+  position: relative;
+  width: calc(28px + var(--e) * 52px);
+  height: 1px;
+  background: rgba(213, 237, 96, 0.65);
+}
+.leader::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.label b {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+.labelText {
+  font-size: 12.5px;
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  color: #fff;
+}
+.labelText small {
+  display: block;
+  font-size: 11px;
+  font-weight: 450;
+  color: #a9c0b6;
+}
+
+.legend {
+  display: none;
+}
+
+/* ---- Controls (rendered by the client island) ------------------------ */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 44px;
+  margin-top: -36px;
+  padding-bottom: 28px;
+}
+.stage:not([data-ready]) + .controls {
+  visibility: hidden;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    transform 100ms ease-out;
+}
+.toggle:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+.toggle:active {
+  transform: scale(0.97);
+}
+.hint {
+  font-size: 12px;
+  color: #9fb6ac;
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    --scale: 0.86;
+  }
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 0;
+  }
+  .copy {
+    padding: 52px 0 0;
+  }
+  .stage {
+    --scale: 0.8;
+    --gap: 42px;
+    height: 430px;
+  }
+  .stack {
+    transform: translateX(-70px) scale(var(--scale)) rotateX(var(--rx)) rotateZ(var(--rz));
+  }
+}
+@media (max-width: 640px) {
+  .stage {
+    --scale: 0.74;
+    --gap: 36px;
+    height: 360px;
+  }
+  .stack {
+    transform: translateX(-16px) scale(var(--scale)) rotateX(var(--rx)) rotateZ(var(--rz));
+  }
+  .labelText {
+    display: none;
+  }
+  .leader {
+    width: calc(8px + var(--e) * 14px);
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+    font-size: 11.5px;
+    color: #cddfd7;
+  }
+  .legend b {
+    margin-right: 4px;
+    font-size: 10px;
+    color: var(--lime);
+  }
+  .controls {
+    margin-top: -20px;
+    padding-bottom: 18px;
+  }
+  .hint {
+    display: none;
+  }
+  .proof {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: none;
+  }
+}

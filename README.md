@@ -21,6 +21,7 @@ The default API URL is `http://localhost:5000`. Public catalog pages load produc
 npm run api:types:check
 npm run typecheck
 npm run lint
+npm test
 npm run build
 npm run start
 ```
@@ -35,5 +36,6 @@ npm run start
 - `/search?q=...` search and `/search/suggest?q=...` suggestions
 - `/cart`, `/checkout`, `/order/{id}` guest checkout using cash on delivery
 - `/account/*` customer sign-in, orders, invoices and receipts
+- `/admin` shop admin: sign in with an API admin account to manage products, publish or hide them, adjust stock with a reason and history, and run order actions (fulfil, cancel, record cash, payments, invoices and receipts)
 
 Environment variable names and defaults are listed in `.env.example`. Deployment and approved business/legal copy are recorded in `docs/ssr/decisions.md`.

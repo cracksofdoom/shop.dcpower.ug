@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
     inlineCss: false,
   },
   cacheComponents: true,
+  turbopack: {
+    rules: {
+      '*.css': { loaders: ['@tailwindcss/turbopack'] },
+    },
+  },
   partialPrefetching: true,
   cacheLife: {
     catalog: { stale: 30, revalidate: 300, expire: 86400 },
@@ -37,6 +42,8 @@ const nextConfig: NextConfig = {
       { source: "/account/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/order/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/documents/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
+      { source: "/admin", headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/admin/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/internal/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ]

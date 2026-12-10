@@ -15,6 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         '/internal',
         '/rum',
         '/documents',
+        '/admin',
       ],
     },
     sitemap: `${host}/sitemap.xml`,

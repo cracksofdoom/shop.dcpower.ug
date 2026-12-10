@@ -16,22 +16,24 @@ export function SiteHeader() {
       <RegisterSw />
       <header className="site-header">
         <div className="site-width site-header__main">
-          <Link className="brand" href="/" aria-label="DC Power home">
-            <span className="brand__mark">DC</span>
+          <Link className="brand" href="/" aria-label="DC Power Uganda, home">
+            <span className="brand__mark" aria-hidden="true">
+              DC
+            </span>
             <span className="brand__type">
               POWER<small>UGANDA</small>
             </span>
           </Link>
           <SearchBox />
-          <div className="header-actions">
-            <Link href="/account" prefetch={false} className="account-link">
+          <nav className="header-actions" aria-label="Your shop">
+            <Link href="/account" prefetch={false} className="header-action">
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="12" cy="8" r="3.5" />
                 <path d="M4.5 20c.8-4 3.3-6 7.5-6s6.7 2 7.5 6" />
               </svg>
               <span>Account</span>
             </Link>
-            <Link href="/cart" prefetch={false} className="cart-link">
+            <Link href="/cart" prefetch={false} className="header-action header-action--cart">
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <path d="M3 4h2l2.3 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6" />
                 <circle cx="10" cy="20" r="1" />
@@ -40,7 +42,7 @@ export function SiteHeader() {
               <span>Cart</span>
               <CartBadge />
             </Link>
-          </div>
+          </nav>
         </div>
         <nav className="category-nav" aria-label="Product categories">
           <div className="site-width category-nav__inner">

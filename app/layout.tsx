@@ -1,7 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { SiteHeader } from '@/components/site-header';
-import { SiteFooter } from '@/components/site-footer';
 
 export const metadata: Metadata = {
   title: {
@@ -14,16 +12,16 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'en_UG', siteName: 'DC Power Uganda' },
 };
 
+export const viewport: Viewport = { themeColor: '#0b2c22' };
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
         {children}
-        <SiteFooter />
       </body>
     </html>
   );

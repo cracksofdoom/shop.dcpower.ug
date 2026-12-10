@@ -1,42 +1,118 @@
 import Link from 'next/link';
+import { ArrowRight, MessageCircle } from 'lucide-react';
+import { CATEGORIES } from '@/lib/catalog/category';
 
 export function SiteFooter() {
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '');
   return (
     <footer className="site-footer">
-      <div className="site-width footer-grid">
-        <div>
-          <Link className="brand brand--footer" href="/">
-            <span className="brand__mark">DC</span>
-            <span className="brand__type">
-              POWER<small>UGANDA</small>
-            </span>
-          </Link>
-          <p>Practical solar products for reliable power at home, at work and on the move.</p>
+      <div className="site-width">
+        <section className="footer-cta" aria-labelledby="footer-cta-title">
+          <div>
+            <p className="eyebrow eyebrow--light">NEED A HAND?</p>
+            <h2 id="footer-cta-title">Not sure what your setup needs?</h2>
+            <p>
+              Tell us what you want to power and where. Our solar team will help you choose
+              equipment that fits.
+            </p>
+          </div>
+          <div className="footer-cta__actions">
+            {whatsapp && (
+              <a
+                className="button button--light"
+                href={`https://wa.me/${whatsapp}?text=${encodeURIComponent('Hello DC Power, I need help choosing solar equipment.')}`}
+              >
+                <MessageCircle aria-hidden="true" className="size-4" /> Chat on WhatsApp
+              </a>
+            )}
+            <Link
+              href="/contact"
+              className={whatsapp ? 'button button--outline-light' : 'button button--light'}
+            >
+              Talk to our team <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          </div>
+        </section>
+
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Link className="brand brand--footer" href="/" aria-label="DC Power Uganda, home">
+              <span className="brand__mark" aria-hidden="true">
+                DC
+              </span>
+              <span className="brand__type">
+                POWER<small>UGANDA</small>
+              </span>
+            </Link>
+            <p>Practical solar products for reliable power at home, at work and on the move.</p>
+          </div>
+          <nav aria-labelledby="footer-shop">
+            <h2 id="footer-shop">Shop</h2>
+            <ul>
+              {CATEGORIES.slice(0, 5).map((category) => (
+                <li key={category.slug}>
+                  <Link href={`/c/${category.slug}`} prefetch={false}>
+                    {category.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/search" prefetch={false}>
+                  Search all products
+                </Link>
+              </li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-help">
+            <h2 id="footer-help">Help</h2>
+            <ul>
+              <li>
+                <Link href="/delivery">Delivery</Link>
+              </li>
+              <li>
+                <Link href="/warranty">Warranty and support</Link>
+              </li>
+              <li>
+                <Link href="/contact">Contact us</Link>
+              </li>
+              <li>
+                <Link href="/about">About DC Power</Link>
+              </li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="footer-account">
+            <h2 id="footer-account">Your account</h2>
+            <ul>
+              <li>
+                <Link href="/account/login" prefetch={false}>
+                  Sign in
+                </Link>
+              </li>
+              <li>
+                <Link href="/account/orders" prefetch={false}>
+                  Your orders
+                </Link>
+              </li>
+              <li>
+                <Link href="/cart" prefetch={false}>
+                  Your cart
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" prefetch={false} rel="nofollow">
+                  Staff sign in
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
-        <div>
-          <h2>Shop</h2>
-          <Link href="/">All products</Link>
-          <Link href="/search">Search products</Link>
-          <Link href="/cart">Your cart</Link>
+        <div className="footer-bottom">
+          <span>DC Power Uganda · Powering better days.</span>
+          <span className="footer-bottom__links">
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms of sale</Link>
+          </span>
         </div>
-        <div>
-          <h2>Help</h2>
-          <Link href="/delivery">Delivery</Link>
-          <Link href="/warranty">Warranty</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div className="footer-contact">
-          <span className="eyebrow">Need a hand?</span>
-          <strong>Talk to our solar team</strong>
-          <p>Get help choosing the right equipment for your project.</p>
-          <Link href="/contact" className="text-link">
-            Contact DC Power <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-      </div>
-      <div className="site-width footer-bottom">
-        <span>DC Power Uganda</span>
-        <span>Powering better days.</span>
       </div>
     </footer>
   );

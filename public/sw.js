@@ -1,7 +1,7 @@
 const BUILD = new URL(self.location).searchParams.get('v') || 'dev'
 const STATIC = `static-${BUILD}`
 const PAGES = `pages-${BUILD}`
-const NEVER = ['/internal', '/rum', '/search', '/cart', '/checkout', '/account', '/order', '/documents', '/api']
+const NEVER = ['/internal', '/rum', '/search', '/cart', '/checkout', '/account', '/order', '/documents', '/api', '/admin']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(STATIC).then((cache) => cache.add('/offline')).then(() => self.skipWaiting()))

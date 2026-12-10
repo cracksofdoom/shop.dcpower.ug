@@ -1,3 +1,6 @@
+/** Quantities at or below this show "Only N left". */
+export const LOW_STOCK = 5;
+
 export function ugx(amount: number): string {
   return `UGX ${new Intl.NumberFormat('en-UG').format(amount)}`;
 }

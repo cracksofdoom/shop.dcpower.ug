@@ -1,6 +1,6 @@
 import { revalidateTag } from 'next/cache';
 import { verifyHmac } from '@/lib/hmac';
-import { categoryToSlug } from '@/lib/catalog/category';
+import { tagsFor } from '@/lib/catalog/tags';
 
 type EventPayload = {
   event: string;
@@ -24,14 +24,7 @@ export async function POST(request: Request) {
   }
   if (payload.event !== 'product.updated' || !payload.product?.slug || !payload.product.category)
     return new Response(null, { status: 400 });
-  const tags = new Set(['catalog', 'products', `product:${payload.product.slug}`]);
-  if (payload.product.previousSlug) tags.add(`product:${payload.product.previousSlug}`);
-  const category = categoryToSlug(payload.product.category);
-  const previousCategory = payload.product.previousCategory
-    ? categoryToSlug(payload.product.previousCategory)
-    : undefined;
-  if (category) tags.add(`category:${category}`);
-  if (previousCategory) tags.add(`category:${previousCategory}`);
+  const tags = tagsFor(payload.product);
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }
