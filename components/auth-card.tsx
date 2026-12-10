@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { CircleAlert } from 'lucide-react';
+import { Logo } from '@/components/logo';
 
 /** Centred sign-in / register surface shared by the customer account pages. */
 export function AuthCard({
@@ -20,9 +21,7 @@ export function AuthCard({
     <main id="main-content" className="auth-page">
       <div className="auth-card">
         <Link href="/" className="brand auth-card__brand" aria-label="DC Power Uganda, home">
-          <span className="brand__mark" aria-hidden="true">
-            DC
-          </span>
+          <Logo height={52} />
         </Link>
         <h1>{title}</h1>
         <p className="auth-card__lead">{description}</p>

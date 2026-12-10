@@ -15,7 +15,6 @@ async function AccountContent() {
   if (!token)
     return (
       <main id="main-content" className="site-width search-page">
-        <p className="eyebrow">CUSTOMER ACCOUNT</p>
         <h1>Your orders, in one place.</h1>
         <p>Sign in to view orders linked to your account, or continue shopping as a guest.</p>
         <div className="account-actions">
@@ -34,7 +33,6 @@ async function AccountContent() {
   if (!data || response.status === 401)
     return (
       <main id="main-content" className="site-width search-page">
-        <p className="eyebrow">CUSTOMER ACCOUNT</p>
         <h1>Sign in again</h1>
         <p>Your session has expired.</p>
         <Link href="/account/login" className="text-link">
@@ -44,7 +42,6 @@ async function AccountContent() {
     );
   return (
     <main id="main-content" className="site-width search-page">
-      <p className="eyebrow">CUSTOMER ACCOUNT</p>
       <h1>Welcome back.</h1>
       <p>Signed in as {data.data.email}</p>
       <nav className="account-hub" aria-label="Your account">

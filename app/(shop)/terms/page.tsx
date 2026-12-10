@@ -13,7 +13,6 @@ export default function TermsPage() {
         <span>/</span>
         <span>Terms</span>
       </nav>
-      <p className="eyebrow">TERMS OF SALE</p>
       <h1>Ordering from DC Power.</h1>
       <p className="info-lead">
         Product availability and prices are displayed in the catalogue and may be confirmed by our

@@ -44,7 +44,6 @@ async function SearchResults({ searchParams }: Props) {
         <span>/</span>
         <span>Search</span>
       </nav>
-      <p className="eyebrow">PRODUCT SEARCH</p>
       <h1>{query ? `Search results for “${q}”` : 'Find the right equipment'}</h1>
       <p>
         {query

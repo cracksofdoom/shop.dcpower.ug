@@ -10,7 +10,6 @@ export default function ShopError({
 }) {
   return (
     <main id="main-content" className="site-width search-page">
-      <p className="eyebrow">SOMETHING WENT WRONG</p>
       <h1>This page didn’t load.</h1>
       <p>The catalogue may be briefly unavailable. Try again, or search for a product.</p>
       <div className="account-actions">

@@ -8,7 +8,6 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <main id="main-content" className="site-width search-page">
-      <p className="eyebrow">CONNECTION INTERRUPTED</p>
       <h1>You’re offline right now.</h1>
       <p>Reconnect to continue browsing the latest products and availability.</p>
       <Link href="/" className="button">

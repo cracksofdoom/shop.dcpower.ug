@@ -1,15 +1,18 @@
 import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { CATEGORIES } from '@/lib/catalog/category';
+import { galleryCounts } from '@/lib/gallery/data';
+import { Logo } from '@/components/logo';
 
-export function SiteFooter() {
+export async function SiteFooter() {
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, '');
+  const counts = await galleryCounts();
+  const hasGallery = Object.values(counts).some((count) => count > 0);
   return (
     <footer className="site-footer">
       <div className="site-width">
         <section className="footer-cta" aria-labelledby="footer-cta-title">
           <div>
-            <p className="eyebrow eyebrow--light">NEED A HAND?</p>
             <h2 id="footer-cta-title">Not sure what your setup needs?</h2>
             <p>
               Tell us what you want to power and where. Our solar team will help you choose
@@ -19,7 +22,7 @@ export function SiteFooter() {
           <div className="footer-cta__actions">
             {whatsapp && (
               <a
-                className="button button--light"
+                className="button button--ink"
                 href={`https://wa.me/${whatsapp}?text=${encodeURIComponent('Hello DC Power, I need help choosing solar equipment.')}`}
               >
                 <MessageCircle aria-hidden="true" className="size-4" /> Chat on WhatsApp
@@ -27,7 +30,7 @@ export function SiteFooter() {
             )}
             <Link
               href="/contact"
-              className={whatsapp ? 'button button--outline-light' : 'button button--light'}
+              className={whatsapp ? 'button button--outline-ink' : 'button button--ink'}
             >
               Talk to our team <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
@@ -37,12 +40,7 @@ export function SiteFooter() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="brand brand--footer" href="/" aria-label="DC Power Uganda, home">
-              <span className="brand__mark" aria-hidden="true">
-                DC
-              </span>
-              <span className="brand__type">
-                POWER<small>UGANDA</small>
-              </span>
+              <Logo height={52} lazy />
             </Link>
             <p>Practical solar products for reliable power at home, at work and on the move.</p>
           </div>
@@ -66,6 +64,11 @@ export function SiteFooter() {
           <nav aria-labelledby="footer-help">
             <h2 id="footer-help">Help</h2>
             <ul>
+              {hasGallery && (
+                <li>
+                  <Link href="/gallery">Our installations</Link>
+                </li>
+              )}
               <li>
                 <Link href="/delivery">Delivery</Link>
               </li>

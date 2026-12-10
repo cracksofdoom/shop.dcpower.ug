@@ -1,7 +1,16 @@
 import Link from 'next/link';
-import { Boxes, ClipboardList, LayoutDashboard, LogOut, Package, Store } from 'lucide-react';
+import {
+  Boxes,
+  ClipboardList,
+  Images,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  Store,
+} from 'lucide-react';
 import { adminLogout } from '@/lib/admin/actions';
 import { NavLink } from '@/components/admin/client/nav-link';
+import { Logo } from '@/components/logo';
 
 /**
  * Static chrome only. Every page and every server action checks the admin session itself,
@@ -10,15 +19,12 @@ import { NavLink } from '@/components/admin/client/nav-link';
 export default function ConsoleLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
-      <aside className="sticky top-0 z-10 flex shrink-0 flex-col border-b border-sidebar-border bg-sidebar/95 backdrop-blur-md lg:h-dvh lg:w-60 lg:border-r lg:border-b-0">
+      <aside className="sticky top-0 z-10 flex shrink-0 flex-col border-b border-sidebar-border bg-sidebar lg:h-dvh lg:w-60 lg:border-r lg:border-b-0">
         <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-2 lg:px-5 lg:pt-6 lg:pb-5">
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <span className="brand__mark size-8 rounded-[10px] text-[12px]" aria-hidden="true">
-              DC
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="text-sm font-bold tracking-[-0.02em]">DC Power</span>
-              <span className="mt-0.5 text-[11px] text-muted-foreground">Shop admin</span>
+          <Link href="/admin" className="flex items-center gap-3" aria-label="Shop admin overview">
+            <Logo height={32} />
+            <span className="border-l border-sidebar-border pl-3 text-[13px] font-semibold text-muted-foreground">
+              Shop admin
             </span>
           </Link>
         </div>
@@ -37,6 +43,9 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
           </NavLink>
           <NavLink href="/admin/orders">
             <ClipboardList aria-hidden="true" /> Orders
+          </NavLink>
+          <NavLink href="/admin/gallery">
+            <Images aria-hidden="true" /> Gallery
           </NavLink>
         </nav>
         <div className="hidden flex-col gap-1 border-t border-sidebar-border p-3 lg:flex">

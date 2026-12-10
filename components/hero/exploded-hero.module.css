@@ -24,32 +24,9 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--brand-ink);
+  /* The logo's blue owns the whole hero; the sun is reserved for the action and the leaders. */
+  background: var(--brand);
   color: #fff;
-}
-/* Blueprint grid, fading out toward the edges. Static, no animation. */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, #000 30%, transparent 80%);
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: 560px;
-  height: 560px;
-  right: 6%;
-  top: 50%;
-  translate: 0 -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(213, 237, 96, 0.16), transparent);
 }
 
 .grid {
@@ -67,23 +44,23 @@
 .title {
   margin: 0 0 20px;
   font-size: clamp(2.5rem, 5.1vw, 4.4rem);
-  font-weight: 720;
+  font-weight: 760;
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.038em;
   text-wrap: balance;
 }
 .title em {
   display: block;
   font-style: normal;
-  font-weight: 460;
-  color: var(--lime);
+  font-weight: 520;
+  color: var(--sun);
 }
 .lead {
   margin: 0;
   max-width: 470px;
   font-size: 1rem;
   line-height: 1.65;
-  color: #cddfd7;
+  color: rgb(255 255 255 / 0.94);
 }
 .actions {
   display: flex;
@@ -98,14 +75,21 @@
   margin: 44px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 12px;
-  color: #b6cbc2;
+  font-size: 13px;
+  font-weight: 550;
+  color: rgb(255 255 255 / 0.94);
 }
-.proof b {
-  margin-right: 4px;
-  font-size: 10px;
-  color: var(--lime);
-  font-variant-numeric: tabular-nums;
+.proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.proof li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sun);
 }
 
 .figure {
@@ -166,10 +150,10 @@
 
 .frame {
   border: 7px solid;
-  border-color: #e3ebe8 #9fb1ab #8a9c96 #c9d5d1;
+  border-color: #eef3f8 #b2c1d0 #93a5b8 #d2dce6;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 0 0 1px rgba(0, 0, 0, 0.3);
+    0 0 0 1px rgba(2, 30, 60, 0.35);
 }
 .glass {
   inset: 7px;
@@ -184,8 +168,8 @@
 }
 .eva {
   inset: 7px;
-  border: 1px dashed rgba(236, 246, 240, 0.4);
-  background: rgba(236, 246, 240, 0.09);
+  border: 1px dashed rgba(240, 246, 252, 0.5);
+  background: rgba(240, 246, 252, 0.1);
 }
 .cells {
   inset: 9px;
@@ -202,13 +186,13 @@
     100% 100%,
     100% 100%;
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 0 46px rgba(94, 150, 255, 0.22);
+    0 0 0 1px rgba(2, 30, 60, 0.45),
+    0 18px 30px -12px rgba(2, 30, 60, 0.45);
 }
 .backsheet {
   inset: 7px;
   border: 1px solid #fff;
-  background: linear-gradient(135deg, #f6f9f7, #d6e0dc);
+  background: linear-gradient(135deg, #f7f9fc, #d5dee8);
 }
 .junction::before {
   content: '';
@@ -219,16 +203,16 @@
   height: 34px;
   translate: -50% 0;
   border-radius: 5px;
-  background: linear-gradient(180deg, #2a3633, #151d1b);
+  background: linear-gradient(180deg, #1d2c3f, #0d1827);
   box-shadow:
-    inset 3px 0 0 var(--lime),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 6px 12px -6px rgba(2, 30, 60, 0.6);
 }
 .ground {
   position: absolute;
   inset: -14%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+  background: radial-gradient(closest-side, rgba(2, 30, 60, 0.55), transparent);
   opacity: calc(0.55 - var(--e) * 0.2);
   transform: translateZ(calc(-3 * (3px + var(--e) * var(--gap)) - 28px));
 }
@@ -251,7 +235,7 @@
   position: relative;
   width: calc(28px + var(--e) * 52px);
   height: 1px;
-  background: rgba(213, 237, 96, 0.65);
+  background: rgba(253, 198, 47, 0.85);
 }
 .leader::before {
   content: '';
@@ -261,12 +245,13 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--sun);
 }
 .label b {
+  display: none;
   font-size: 10px;
   font-weight: 700;
-  color: var(--lime);
+  color: var(--sun);
   font-variant-numeric: tabular-nums;
 }
 .labelText {
@@ -280,7 +265,7 @@
   display: block;
   font-size: 11px;
   font-weight: 450;
-  color: #a9c0b6;
+  color: rgb(255 255 255 / 0.9);
 }
 
 .legend {
@@ -306,9 +291,9 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -318,14 +303,18 @@
     transform 100ms ease-out;
 }
 .toggle:hover {
-  background: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.2);
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
 }
 .toggle:active {
   transform: scale(0.97);
 }
 .hint {
   font-size: 12px;
-  color: #9fb6ac;
+  color: rgb(255 255 255 / 0.9);
 }
 
 @media (max-width: 1100px) {
@@ -363,6 +352,9 @@
   .labelText {
     display: none;
   }
+  .label b {
+    display: inline;
+  }
   .leader {
     width: calc(8px + var(--e) * 14px);
   }
@@ -373,13 +365,13 @@
     margin: 0 0 28px;
     padding: 0;
     list-style: none;
-    font-size: 11.5px;
-    color: #cddfd7;
+    font-size: 12px;
+    color: rgb(255 255 255 / 0.94);
   }
   .legend b {
     margin-right: 4px;
     font-size: 10px;
-    color: var(--lime);
+    color: var(--sun);
   }
   .controls {
     margin-top: -20px;

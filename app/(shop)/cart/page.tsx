@@ -45,7 +45,6 @@ async function CartContent() {
         <span aria-current="page">Cart</span>
       </nav>
       <header className="page-title">
-        <p className="eyebrow">YOUR SELECTION</p>
         <h1>Shopping cart</h1>
         <p>
           {count} {count === 1 ? 'item' : 'items'} in your cart
@@ -89,12 +88,12 @@ async function CartContent() {
                     )}
                   </Link>
                   <div className="cart-item__info">
-                    <p className="eyebrow">
-                      {product.brand} · {product.sku}
-                    </p>
                     <h2>
                       <Link href={`/p/${product.slug}`}>{product.name}</Link>
                     </h2>
+                    <p className="cart-item__meta">
+                      {product.brand} · SKU {product.sku}
+                    </p>
                     <p className="cart-item__unit">
                       {product.price == null ? 'Request a quote' : `${ugx(product.price)} each`}
                     </p>

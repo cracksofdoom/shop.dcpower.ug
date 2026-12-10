@@ -10,7 +10,7 @@ import { LOW_STOCK, discountPercent, stockLabel, ugx } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 const STOCK_DOT: Record<string, string> = {
-  in_stock: 'bg-primary',
+  in_stock: 'bg-success',
   pre_order: 'bg-warning',
   out_of_stock: 'bg-muted-foreground/50',
 };
@@ -34,7 +34,7 @@ export function ProductCard({
   const specs = product.specs.slice(0, 2);
 
   return (
-    <article className="product-card group/card relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/[0.07] transition-[box-shadow,transform] duration-300 ease-out hover:shadow-[0_22px_44px_-22px_rgba(11,44,34,0.45)] focus-within:ring-2 focus-within:ring-primary/50 motion-safe:hover:-translate-y-0.5">
+    <article className="product-card group/card relative flex min-w-0 flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/[0.07] transition-[box-shadow,transform] duration-300 ease-out hover:shadow-[0_22px_44px_-22px_rgb(11_30_51/0.38)] focus-within:ring-2 focus-within:ring-primary/50 motion-safe:hover:-translate-y-0.5">
       <div className="product-card__media relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-muted to-secondary">
         {image ? (
           <Image
@@ -55,27 +55,23 @@ export function ProductCard({
         )}
         <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap gap-1.5">
           {product.featured && (
-            <span className="rounded-full bg-brand-ink px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white uppercase">
+            <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold text-white">
               Featured
             </span>
           )}
           {onSale && (
-            <span className="rounded-full bg-lime px-2.5 py-1 text-[10px] font-bold text-brand-ink">
+            <span className="rounded-full bg-sun px-2.5 py-1 text-[11px] font-bold text-ink">
               −{discountPercent(product.price!, product.oldPrice!)}%
             </span>
           )}
         </div>
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-medium text-foreground shadow-sm ring-1 ring-foreground/5 backdrop-blur-sm">
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-[11px] font-medium text-foreground shadow-sm ring-1 ring-foreground/5">
           <i className={cn('size-1.5 rounded-full', lowStock ? 'bg-warning' : STOCK_DOT[status])} />
           {lowStock ? `Only ${quantity} left` : stockLabel(status)}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
-        <p className="truncate text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
-          {product.brand || product.category}
-          {product.sku ? <span className="font-normal normal-case"> · {product.sku}</span> : null}
-        </p>
         <h3 className="line-clamp-2 min-h-[2.6em] text-[15px] leading-snug font-semibold tracking-[-0.01em] text-foreground">
           <Link
             href={href}
@@ -85,6 +81,10 @@ export function ProductCard({
             {product.name}
           </Link>
         </h3>
+        <p className="-mt-1 truncate text-xs text-muted-foreground">
+          {product.brand || product.category}
+          {product.sku ? ` · ${product.sku}` : null}
+        </p>
         {specs.length > 0 && (
           <ul className="flex flex-wrap gap-1.5" aria-label="Key specifications">
             {specs.map(([name, value], index) => (
@@ -123,7 +123,7 @@ export function ProductCard({
               <button
                 type="submit"
                 aria-label={`Add ${product.name} to cart`}
-                className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_18px_-8px_rgba(20,122,84,0.8)] transition-[transform,background-color] duration-150 ease-out hover:bg-green-dark active:scale-95"
+                className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_18px_-8px_rgb(3_107_179/0.6)] transition-[transform,background-color] duration-150 ease-out hover:bg-brand-strong active:scale-95"
               >
                 <Plus className="size-5" strokeWidth={2.25} aria-hidden="true" />
               </button>

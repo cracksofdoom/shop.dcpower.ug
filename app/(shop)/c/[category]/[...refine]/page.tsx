@@ -192,7 +192,6 @@ export default function CategoryPage({ params }: Props) {
         <main id="main-content">
           <section className="page-intro">
             <div className="site-width">
-              <p className="eyebrow">PRODUCT CATALOGUE</p>
               <h1>Loading category…</h1>
             </div>
           </section>

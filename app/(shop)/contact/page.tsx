@@ -14,7 +14,6 @@ export default function ContactPage() {
         <span>/</span>
         <span>Contact</span>
       </nav>
-      <p className="eyebrow">CONTACT</p>
       <h1>Let’s find the right power solution.</h1>
       <p className="info-lead">
         Need help choosing equipment or checking product compatibility? Get in touch with the DC

@@ -13,7 +13,6 @@ export default function WarrantyPage() {
         <span>/</span>
         <span>Warranty</span>
       </nav>
-      <p className="eyebrow">PRODUCT SUPPORT</p>
       <h1>Support that starts with the product.</h1>
       <p className="info-lead">
         Warranty coverage is product-specific. Where available, the product page lists the warranty

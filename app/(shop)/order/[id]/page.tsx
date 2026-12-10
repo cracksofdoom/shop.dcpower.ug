@@ -24,7 +24,6 @@ async function OrderContent({ params }: Props) {
   if (!orderKey)
     return (
       <main id="main-content" className="site-width search-page">
-        <p className="eyebrow">ORDER DETAILS</p>
         <h1>Order access unavailable</h1>
         <p>Use the same browser you placed the order with, or contact our team for help.</p>
         <Link href="/contact" className="text-link">
@@ -48,7 +47,6 @@ async function OrderContent({ params }: Props) {
         <span>/</span>
         <span>Order {order.order_no}</span>
       </nav>
-      <p className="eyebrow">{awaitingPayment ? 'ONE LAST STEP' : 'ORDER RECEIVED'}</p>
       <h1>
         {awaitingPayment
           ? 'Complete your payment.'

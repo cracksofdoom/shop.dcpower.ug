@@ -10,7 +10,7 @@ import { SubmitButton } from './submit-button';
 export function LoginForm() {
   const [state, action] = useActionState<FormState, FormData>(adminLogin, {});
   return (
-    <Card className="rounded-[28px] py-6 shadow-[0_40px_80px_-40px_rgb(11_44_34/0.45)]">
+    <Card className="rounded-[28px] py-6 shadow-[0_40px_80px_-40px_rgb(11_30_51/0.4)]">
       <CardContent>
         <form action={action}>
           <FieldGroup>

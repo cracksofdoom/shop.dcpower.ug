@@ -1,8 +1,23 @@
 import Link from 'next/link';
+import { Images } from 'lucide-react';
 import { CATEGORIES } from '@/lib/catalog/category';
+import { galleryCounts } from '@/lib/gallery/data';
+import { Logo } from '@/components/logo';
 import { CartBadge } from '@/components/client/cart-badge';
 import { RegisterSw } from '@/components/client/register-sw';
 import { SearchBox } from '@/components/client/search-box';
+
+/** Shown once the gallery has something in it, so no visitor lands on an empty page. */
+async function GalleryAction() {
+  const counts = await galleryCounts();
+  if (Object.values(counts).every((count) => count === 0)) return null;
+  return (
+    <Link href="/gallery" className="header-action">
+      <Images aria-hidden="true" />
+      <span>Gallery</span>
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   return (
@@ -17,15 +32,11 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="site-width site-header__main">
           <Link className="brand" href="/" aria-label="DC Power Uganda, home">
-            <span className="brand__mark" aria-hidden="true">
-              DC
-            </span>
-            <span className="brand__type">
-              POWER<small>UGANDA</small>
-            </span>
+            <Logo height={44} />
           </Link>
           <SearchBox />
           <nav className="header-actions" aria-label="Your shop">
+            <GalleryAction />
             <Link href="/account" prefetch={false} className="header-action">
               <svg aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="12" cy="8" r="3.5" />

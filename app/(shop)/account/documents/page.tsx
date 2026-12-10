@@ -25,7 +25,6 @@ async function AccountDocumentsContent() {
         <span>/</span>
         <span>Documents</span>
       </nav>
-      <p className="eyebrow">CUSTOMER ACCOUNT</p>
       <h1>Invoices and receipts</h1>
       <section className="detail-columns">
         <div>

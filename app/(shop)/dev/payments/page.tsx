@@ -70,7 +70,6 @@ export default function PaymentStatesPage() {
   return (
     <main id="main-content" className="site-width page-shell">
       <header className="page-title">
-        <p className="eyebrow">DEVELOPMENT PREVIEW</p>
         <h1>Mobile money payment states</h1>
         <p>
           How the order page looks at each step. Mapped from the API’s status and payment_status.

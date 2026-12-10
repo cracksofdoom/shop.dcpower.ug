@@ -2,10 +2,12 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { CATEGORIES } from '@/lib/catalog/category';
 import { getAllProducts } from '@/lib/catalog/data';
+import { getGalleryView } from '@/lib/gallery/data';
 import { ProductCard, ProductCardSkeleton } from '@/components/product-card';
 import { ExplodedHero } from '@/components/hero/exploded-hero';
 import { CategoryIcon } from '@/components/category-icon';
-import { ArrowRight, ArrowUpRight, Check, LifeBuoy, MessagesSquare, Truck } from 'lucide-react';
+import { InstallationStory } from '@/components/gallery/story';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const organization = JSON.stringify({
   '@context': 'https://schema.org',
@@ -33,7 +35,6 @@ async function FeaturedProducts() {
       <div className="site-width">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">CHOSEN FOR YOU</p>
             <h2>Featured products</h2>
           </div>
           <Link href="/search" className="text-link">
@@ -50,6 +51,26 @@ async function FeaturedProducts() {
   ) : null;
 }
 
+/** Proof before persuasion: one real installation, only once there is one to show. */
+async function InstallationTeaser() {
+  const [first] = await getGalleryView('installations').catch(() => []);
+  if (!first) return null;
+  return (
+    <section className="section gallery-teaser" aria-labelledby="teaser-title">
+      <div className="site-width section-heading">
+        <div>
+          <h2 id="teaser-title">Before and after</h2>
+          <p>Our own installations: the site, the finished system and the lights on after dark.</p>
+        </div>
+        <Link href="/gallery" className="text-link">
+          See all installations <ArrowRight aria-hidden="true" />
+        </Link>
+      </div>
+      <InstallationStory entry={first} headingLevel={3} compact />
+    </section>
+  );
+}
+
 async function NewestProducts() {
   const products = await getAllProducts();
   const newest = products
@@ -60,7 +81,6 @@ async function NewestProducts() {
     <section className="section site-width">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">FRESH FROM THE CATALOGUE</p>
           <h2>Recently added</h2>
         </div>
         <Link href="/search" className="text-link">
@@ -82,7 +102,6 @@ function HomeProductSectionsFallback() {
       <div className="site-width">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">DC POWER CATALOGUE</p>
             <h2>Products for your project</h2>
           </div>
         </div>
@@ -100,27 +119,10 @@ export default function HomePage() {
   return (
     <main id="main-content">
       <ExplodedHero />
-      <section className="trust-strip">
-        <div className="site-width trust-strip__inner">
-          <span>
-            <Check aria-hidden="true" strokeWidth={2.5} /> Solar and power equipment
-          </span>
-          <span>
-            <Check aria-hidden="true" strokeWidth={2.5} /> Clear product information
-          </span>
-          <span>
-            <Check aria-hidden="true" strokeWidth={2.5} /> Support for your project
-          </span>
-          <span>
-            <Check aria-hidden="true" strokeWidth={2.5} /> Delivery details confirmed after order
-          </span>
-        </div>
-      </section>
 
       <section className="section site-width category-section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">FIND WHAT YOU NEED</p>
             <h2>Shop by category</h2>
           </div>
           <Link href="/search" className="text-link">
@@ -128,14 +130,13 @@ export default function HomePage() {
           </Link>
         </div>
         <div className="category-grid">
-          {CATEGORIES.map((category, index) => (
+          {CATEGORIES.map((category) => (
             <Link
               className="category-tile"
               key={category.slug}
               href={`/c/${category.slug}`}
               prefetch={false}
             >
-              <span className="category-tile__number">0{index + 1}</span>
               <span className="category-tile__icon" aria-hidden="true">
                 <CategoryIcon category={category.label} strokeWidth={1.5} />
               </span>
@@ -152,67 +153,28 @@ export default function HomePage() {
         <FeaturedProducts />
       </Suspense>
 
-      <section className="project-band">
-        <div className="site-width project-band__inner">
-          <div>
-            <p className="eyebrow eyebrow--light">BUILT AROUND YOUR NEEDS</p>
-            <h2>
-              Good power starts with
-              <br />
-              the right equipment.
-            </h2>
-            <p>
-              From a single light to a complete solar setup, find the components that fit your space
-              and your plans.
-            </p>
-          </div>
-          <div className="project-band__actions">
-            <Link href="/contact" className="button button--light button--large">
-              Talk to our team <ArrowRight aria-hidden="true" />
-            </Link>
-            <Link href="/search" className="button button--outline-light button--large">
-              Browse the catalogue
-            </Link>
-          </div>
-          <div className="project-band__lines" aria-hidden="true" />
-        </div>
-      </section>
+      <InstallationTeaser />
 
       <Suspense fallback={<HomeProductSectionsFallback />}>
         <NewestProducts />
       </Suspense>
 
-      <section className="service-section">
-        <div className="site-width service-grid">
-          <div>
-            <span className="service-icon" aria-hidden="true">
-              <Truck strokeWidth={1.75} />
-            </span>
-            <p className="eyebrow">DELIVERY</p>
-            <h2>Power, delivered.</h2>
-            <p>We help get your order moving, wherever your project is in Uganda.</p>
+      <section className="help-band" aria-label="Buying from DC Power">
+        <div className="site-width help-band__inner">
+          <div className="help-band__item">
+            <h2>Delivered across Uganda</h2>
+            <p>We confirm the delivery option and cost for your district after you order.</p>
             <Link href="/delivery" className="text-link">
               Delivery information <ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <div>
-            <span className="service-icon" aria-hidden="true">
-              <MessagesSquare strokeWidth={1.75} />
-            </span>
-            <p className="eyebrow">PRODUCT SUPPORT</p>
-            <h2>Make a confident choice.</h2>
-            <p>Get practical guidance on products, compatibility and your solar setup.</p>
-            <Link href="/contact" className="text-link">
-              Talk to our team <ArrowRight aria-hidden="true" />
-            </Link>
+          <div className="help-band__item">
+            <h2>Pay by mobile money</h2>
+            <p>MTN Mobile Money or Airtel Money at checkout, or cash on delivery.</p>
           </div>
-          <div>
-            <span className="service-icon" aria-hidden="true">
-              <LifeBuoy strokeWidth={1.75} />
-            </span>
-            <p className="eyebrow">AFTER SALES</p>
-            <h2>Here when you need us.</h2>
-            <p>Read about product warranty and how our support can help.</p>
+          <div className="help-band__item">
+            <h2>Warranty and support</h2>
+            <p>See what each product’s warranty covers and how to reach us if something fails.</p>
             <Link href="/warranty" className="text-link">
               Warranty information <ArrowRight aria-hidden="true" />
             </Link>

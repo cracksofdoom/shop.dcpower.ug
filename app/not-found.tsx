@@ -8,7 +8,6 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main id="main-content" className="site-width search-page">
-        <p className="eyebrow">404 · NOT FOUND</p>
         <h1>We can’t find that page.</h1>
         <p>It may have moved, or the link may be out of date. Try one of our categories.</p>
         <div className="account-actions">

@@ -70,7 +70,6 @@ async function CheckoutContent({ searchParams }: Props) {
         <ChevronRight aria-hidden="true" />
         <span aria-current="page">Checkout</span>
       </nav>
-      <p className="eyebrow">SECURE CHECKOUT</p>
       <h1>Delivery details</h1>
       <p>
         {mobileEnabled

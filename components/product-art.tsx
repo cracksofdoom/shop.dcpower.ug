@@ -21,7 +21,7 @@ export function ProductArt({
     >
       <span
         className={cn(
-          'grid place-items-center rounded-full bg-background/80 ring-1 ring-foreground/5 shadow-[0_10px_30px_-12px_rgba(11,44,34,0.35)]',
+          'grid place-items-center rounded-full bg-background/80 ring-1 ring-foreground/5 shadow-[0_10px_30px_-12px_rgb(11_30_51/0.3)]',
           size === 'lg' ? 'size-36' : size === 'sm' ? 'size-14' : 'size-20',
         )}
       >

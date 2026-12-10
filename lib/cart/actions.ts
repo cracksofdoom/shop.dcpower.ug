@@ -35,6 +35,21 @@ export async function addToCart(formData: FormData) {
   redirect('/cart?added=1');
 }
 
+/** "Shop this system" on the gallery: every kit row arrives as `item=productId:quantity`. */
+export async function addKitToCart(formData: FormData) {
+  const jar = await cookies();
+  const items = parseCart(jar.get('cart')?.value);
+  for (const value of formData.getAll('item').slice(0, 20)) {
+    const [id = '', quantityText = ''] = String(value).split(':');
+    if (!isProductId(id)) continue;
+    const quantity = Math.max(1, Math.min(99, Number.parseInt(quantityText, 10) || 1));
+    if (items[id] === undefined && Object.keys(items).length >= 30) continue;
+    items[id] = Math.min(99, (items[id] ?? 0) + quantity);
+  }
+  await save(items);
+  redirect('/cart?added=1');
+}
+
 export async function updateCartQuantity(formData: FormData) {
   const id = String(formData.get('productId') ?? '');
   if (!isProductId(id)) redirect('/cart');

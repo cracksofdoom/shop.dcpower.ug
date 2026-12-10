@@ -68,7 +68,7 @@ async function Overview() {
       value: (out.length + low.length).toLocaleString('en-UG'),
       note: `${out.length} out · ${low.length} low`,
       href: '/admin/inventory?show=attention',
-      tone: out.length + low.length > 0 ? 'text-[#a2560f]' : undefined,
+      tone: out.length + low.length > 0 ? 'text-warning-ink' : undefined,
     },
     {
       label: 'Orders',
@@ -93,7 +93,7 @@ async function Overview() {
           <Link
             key={stat.label}
             href={stat.href}
-            className="group min-w-0 rounded-2xl bg-card p-4 ring-1 sm:p-5 ring-foreground/10 transition-shadow hover:shadow-[0_12px_30px_-18px_rgba(11,44,34,0.45)]"
+            className="group min-w-0 rounded-2xl bg-card p-4 ring-1 sm:p-5 ring-foreground/10 transition-shadow hover:shadow-[0_12px_30px_-18px_rgb(11_30_51/0.4)]"
           >
             <p className="text-sm text-muted-foreground">{stat.label}</p>
             <p

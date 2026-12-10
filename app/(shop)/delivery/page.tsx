@@ -13,7 +13,6 @@ export default function DeliveryPage() {
         <span>/</span>
         <span>Delivery</span>
       </nav>
-      <p className="eyebrow">DELIVERY</p>
       <h1>Delivery for your project.</h1>
       <p className="info-lead">
         Delivery options and costs depend on the products in your order and where they need to go.

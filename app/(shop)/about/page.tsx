@@ -13,7 +13,6 @@ export default function AboutPage() {
         <span>/</span>
         <span>About</span>
       </nav>
-      <p className="eyebrow">ABOUT DC POWER</p>
       <h1>Power for everyday life and ambitious projects.</h1>
       <p className="info-lead">
         DC Power brings solar and power equipment together in one place, with product information to

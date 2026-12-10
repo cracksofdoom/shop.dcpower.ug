@@ -23,14 +23,13 @@ async function AccountOrdersContent() {
         <span>/</span>
         <span>Orders</span>
       </nav>
-      <p className="eyebrow">CUSTOMER ACCOUNT</p>
       <h1>Your orders</h1>
       {data.data.length ? (
         <div className="order-list">
           {data.data.map((order) => (
             <article key={order.id}>
               <div>
-                <span className="eyebrow">{order.order_no}</span>
+                <span className="order-list__number">{order.order_no}</span>
                 <p>{new Date(order.created_at).toLocaleDateString('en-UG')}</p>
               </div>
               <div>

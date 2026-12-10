@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'en_UG', siteName: 'DC Power Uganda' },
 };
 
-export const viewport: Viewport = { themeColor: '#0b2c22' };
+export const viewport: Viewport = { themeColor: '#0b1e33' };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (

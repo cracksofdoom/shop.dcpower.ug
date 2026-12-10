@@ -19,7 +19,6 @@ export function ExplodedHero() {
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={`site-width ${styles.grid}`}>
         <div className={styles.copy}>
-          <p className="eyebrow eyebrow--light">POWER YOUR NEXT MOVE</p>
           <h1 id="hero-title" className={styles.title}>
             Energy that works <em>for your world.</em>
           </h1>
@@ -36,15 +35,9 @@ export function ExplodedHero() {
             </Link>
           </div>
           <ul className={styles.proof}>
-            <li>
-              <b>01</b> Quality solar equipment
-            </li>
-            <li>
-              <b>02</b> Practical support
-            </li>
-            <li>
-              <b>03</b> Delivery across Uganda
-            </li>
+            <li>Quality solar equipment</li>
+            <li>Practical support</li>
+            <li>Delivery across Uganda</li>
           </ul>
         </div>
 

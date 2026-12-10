@@ -13,7 +13,6 @@ export default function PrivacyPage() {
         <span>/</span>
         <span>Privacy</span>
       </nav>
-      <p className="eyebrow">PRIVACY</p>
       <h1>Your information and your orders.</h1>
       <p className="info-lead">
         Information entered during checkout is used to process and deliver your order. Order

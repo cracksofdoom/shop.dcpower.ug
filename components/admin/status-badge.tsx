@@ -2,8 +2,8 @@ import { cn } from '@/lib/utils';
 import { humanize, type Tone } from '@/lib/admin/format';
 
 const TONES: Record<Tone, string> = {
-  good: 'bg-primary/10 text-primary',
-  warn: 'bg-warning/15 text-[#8a4b0f]',
+  good: 'bg-success/10 text-success',
+  warn: 'bg-warning/15 text-warning-ink',
   bad: 'bg-destructive/10 text-destructive',
   info: 'bg-accent text-accent-foreground',
   neutral: 'bg-muted text-muted-foreground',
