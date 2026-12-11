@@ -29,9 +29,7 @@ const website = JSON.stringify({
 
 async function FeaturedProducts() {
   const products = await getAllProducts();
-  const featured = products.filter((product) => product.active && product.featured).slice(0, 6);
-
-  console.log('Featured products:', featured);
+  const featured = products.filter((product) => product.active && product.featured).slice(0, 8);
   return featured.length > 0 ? (
     <section className="section section--muted">
       <div className="site-width">

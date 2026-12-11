@@ -45,6 +45,12 @@
   - In development only, a gallery with nothing published shows drawn samples marked "Sample", with a note that points to the admin screen. Production never shows samples.
   - Reads use `cacheLife('content')` with the tag `gallery`. Admin saves call `updateTag('gallery')`.
 - The header and footer Gallery links and the home page's "Before and after" section appear only once the gallery has entries, so the live site never links to an empty gallery.
+- Story frames:
+  - Two or more photos tagged before, installed or after dark make the story on their own.
+  - With fewer, untagged photos fill it to three, so a tagged photo is never dropped. Frames run in the order the work happened: before, photos from the job, installed, after dark.
+  - The first story's frames, and the first tile on the other views, load eagerly; the first one has `fetchPriority="high"`. That frame is the page's LCP image, and Next.js 16 replaces `priority` with `loading="eager"`.
+  - Most staff photos are portrait phone shots in landscape frames, so crops anchor 20% from the top. That keeps heads, wall-mounted equipment and the tops of poles in view.
+- The service worker loads gallery pages network-first, as it does product pages. Gallery pages show live kit prices and staff edits, and with stale-while-revalidate, the first visit after a save showed the old page.
 - Each story's kit list, which shows live prices, renders inside Suspense. It reads `getAllProducts`, whose `catalog` cache life of 30 s stale keeps it out of the static shell. Read outside Suspense, it raised the `instant-shell-url-data` insight, which mentions only params and search params even though no URL data was involved.
 - "Add this kit to cart" posts to `addKitToCart`. That action reads at most 20 kit lines and caps the cart at 30 lines and 99 of any one item.
 - Video:
