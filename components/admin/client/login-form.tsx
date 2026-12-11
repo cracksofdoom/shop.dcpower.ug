@@ -28,7 +28,7 @@ export function LoginForm({ next }: { next?: string }) {
     setCapsLock(event.getModifierState('CapsLock'));
   return (
     // Hide the password again before submitting, so password managers offer to save it as one.
-    <form action={action} onSubmit={() => setShown(false)} className="mt-6">
+    <form action={action} onSubmit={() => setShown(false)} className="mt-8">
       {next ? <input type="hidden" name="next" value={next} /> : null}
       <FieldGroup className="gap-5">
         {error && !invalid ? (
@@ -49,12 +49,12 @@ export function LoginForm({ next }: { next?: string }) {
             defaultValue={state.email}
             aria-invalid={invalid}
             required
-            className="h-12 rounded-[14px] px-4 text-foreground caret-primary"
+            className="h-12 px-3.5 text-foreground caret-primary"
           />
         </Field>
         <Field data-invalid={invalid}>
           <FieldLabel htmlFor="admin-password">Password</FieldLabel>
-          <InputGroup className="h-12 rounded-[14px]">
+          <InputGroup className="h-12">
             <InputGroupInput
               id="admin-password"
               name="password"
@@ -67,7 +67,7 @@ export function LoginForm({ next }: { next?: string }) {
               onKeyDown={readCapsLock}
               onKeyUp={readCapsLock}
               onBlur={() => setCapsLock(false)}
-              className="h-full pl-4 text-foreground caret-primary"
+              className="h-full pl-3.5 text-foreground caret-primary"
             />
             <InputGroupAddon align="inline-end">
               <InputGroupButton
@@ -75,7 +75,7 @@ export function LoginForm({ next }: { next?: string }) {
                 onClick={() => setShown((value) => !value)}
                 aria-label={shown ? 'Hide password' : 'Show password'}
                 aria-controls="admin-password"
-                className="h-9 rounded-full px-3"
+                className="h-9 rounded-sm px-3"
               >
                 {shown ? <EyeOff data-icon="inline-start" /> : <Eye data-icon="inline-start" />}
                 {shown ? 'Hide' : 'Show'}
@@ -90,7 +90,7 @@ export function LoginForm({ next }: { next?: string }) {
         </Field>
         <SubmitButton
           pendingLabel="Signing in…"
-          className="h-12 w-full rounded-full text-[15px] font-semibold shadow-[0_8px_20px_-10px_rgb(3_107_179/0.75)]"
+          className="h-12 w-full rounded-md text-base font-semibold"
         >
           {next ? (
             <>

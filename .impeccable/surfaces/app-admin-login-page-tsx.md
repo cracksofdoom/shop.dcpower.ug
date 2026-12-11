@@ -21,15 +21,15 @@ related_targets: ["components/admin/client/login-form.tsx"]
 
 ## Direction contract
 
-THESIS: The staff sign-in is the console's front door: the centred card customers already know, wearing the console's own lockup, and naming where signing in leads, so an ended session is a pause, not a restart.
+THESIS: The staff sign-in is the console's front door, split the way the owner's reference is: the logo's blue field greets the team, the sign-in sits on white beside it and names where signing in leads, so an ended session is a pause, not a restart.
 
-OWN-WORLD: The wash ground; a white 440px card with 28px corners, the surface ring and the sign-in float shadow; the sidebar's logo and "Shop admin" lockup; a navy ink heading at 28px/700; a blue-tint return row with the section's sidebar icon in a white well; shadcn fields at 48px; a full-width blue pill with the blue button shadow; a hairline above the help line.
+OWN-WORLD: The home hero's flat DC blue field, with a faint field of monocrystalline solar cells gathering in its far corner; the white DC mark cut from the app icon; the hero's display type, white over a sun-yellow line at 520; white paper for the sign-in with the sidebar's logo and "Shop admin" lockup; a navy 32px/700 heading; a blue-tint return row with the section's sidebar icon in a white well; shadcn fields and a full-width blue button at 48px with the console's rounded-md corners; a soft navy shadow where the white meets the blue.
 
 STORY: Staff see at once that this is the shop admin, where signing in takes them, and why they were sent here. They sign in and land back where they were. A customer who wandered in finds their own account.
 
-FIRST VIEWPORT: A card centred on the wash: the lockup, the heading and lead ("Sign in again" / "Your session has ended…"), the "You’ll go back to Orders › Order details" row when there is a page to return to, email, password with Show, the pill button, then "Forgot your password?" over "Ask the shop manager to reset it." On a first visit, "Shopping with us? Customer sign-in" sits under the card. Phones: the same card, 16px from the sides and 24px from the top.
+FIRST VIEWPORT: From 768px, two columns. Left: the white mark at the top, "Hello," over "DC Power team." in the middle with "Manage products, stock, orders and the gallery for the DC Power online shop.", and "Staff accounts are set up by the shop manager." at the bottom. Right: the lockup on the same top edge as the mark, then, in the optical middle, the heading and lead ("Welcome back" with the customer sign-in link, or "Sign in again" / "Your session has ended…"), the "You’ll go back to Orders › Order details" row when there is a page to return to, email, password with Show, the blue button, then "Forgot your password?" over "Ask the shop manager to reset it." Phones: the sign-in alone on white, under the lockup.
 
-FORM: "Front door". It replaces the two-column "Back to where you were" build (seed:b2ab3cdea284c0da), which the owner rejected on 2026-12-11 as still badly designed; that build's destination thread survives as the in-card return row. Designed against screenshots at 1440, 1366, 820, 390 and 360px wide, at the owner's request.
+FORM: "Split front door". It replaces the centred "Front door" card: on 2026-12-11 the owner supplied a split-screen reference (brand panel left, form right) and asked for that structure with email and password only. Its social sign-in, sign-up pitch and emoji were left out. Designed against screenshots at 1440, 1366, 820, 390 and 360px wide, at the owner's request.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

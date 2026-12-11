@@ -362,7 +362,7 @@
       {
         "name": "float",
         "value": "0 24px 48px -28px rgb(11 30 51 / 0.45)",
-        "purpose": "Floating panels; search suggestions and both sign-in cards (customer and staff) use deeper variants."
+        "purpose": "Floating panels; search suggestions and the customer sign-in card use deeper variants."
       },
       {
         "name": "button-blue",

@@ -36,18 +36,101 @@ const SECTIONS: Record<AdminSection, { name: string; Icon: LucideIcon }> = {
 
 const SURFACE_RING = 'shadow-[0_0_0_1px_rgb(11_30_51/0.07)]';
 
+/**
+ * From 768px the page splits in two: the blue brand panel, then the sign-in. Phones get the sign-in
+ * alone. Only the sign-in's wording depends on the request, so everything else is in the
+ * prerendered shell.
+ */
 export default function AdminLoginPage({ searchParams }: Props) {
   return (
-    <main
-      id="main-content"
-      className="flex min-h-dvh flex-col items-center bg-muted px-4 py-6 sm:justify-center sm:px-6 sm:pt-16 sm:pb-24"
+    <div className="grid min-h-dvh md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <BrandPanel />
+      <main
+        id="main-content"
+        className="relative flex flex-col bg-background px-6 pt-8 pb-12 sm:px-10 md:pt-12 md:pb-10 xl:pt-16 md:shadow-[-16px_0_40px_-28px_rgb(2_30_60/0.4)]"
+      >
+        <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col">
+          <div className="flex items-center gap-3">
+            <Link href="/" aria-label="DC Power Uganda, back to the shop" className="rounded-md">
+              <Logo height={36} />
+            </Link>
+            <span className="border-l border-border pl-3 text-sm font-semibold text-muted-foreground">
+              Shop admin
+            </span>
+          </div>
+          <div className="mt-12 md:my-auto md:py-8">
+            {/* The query only decides the wording and where signing in returns to, so the plain
+                sign-in renders first and the tailored one replaces it as soon as the request arrives. */}
+            <Suspense fallback={<SignIn />}>
+              <SignInFor searchParams={searchParams} />
+            </Suspense>
+          </div>
+          {/* Balances the lockup, so the form sits in the optical middle of the panel. */}
+          <div aria-hidden="true" className="hidden h-9 md:block" />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+/**
+ * The logo's blue field, as on the shop's home page, greeting staff. The same for everyone. Its top
+ * padding matches the sign-in's, so the white mark and the lockup share a top edge across the seam.
+ */
+function BrandPanel() {
+  return (
+    <div className="@container relative isolate hidden flex-col justify-between gap-12 overflow-hidden bg-brand px-10 py-12 text-white md:flex lg:px-14 xl:px-[clamp(4rem,7.5vw,9rem)] xl:py-16">
+      <SolarCells />
+      {/* The white DC mark, cut from the app icon (public/brand/icon-512.png). The logo beside the
+          form already names the shop, so this one is decoration. */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size brand mark, as in logo.tsx */}
+      <img
+        src="/brand/mark-white.webp"
+        alt=""
+        width={77}
+        height={44}
+        className="h-11 w-auto self-start xl:h-14"
+      />
+      <div>
+        <p className="text-[clamp(2.25rem,11.4cqi,4.4rem)] leading-[1.02] font-[760] tracking-[-0.038em]">
+          Hello,
+          <span className="block font-[520] text-sun">DC Power team.</span>
+        </p>
+        <p className="mt-6 max-w-[27rem] text-lg leading-relaxed text-pretty text-white/90">
+          Manage products, stock, orders and the gallery for the DC Power online shop.
+        </p>
+      </div>
+      <p className="text-sm text-balance text-white/90">
+        Staff accounts are set up by the shop manager.
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Solar cells, faint, gathering in the panel's far corner: the blue panel is a solar panel. Cells
+ * are the cut-corner squares of monocrystalline silicon, with three busbars each.
+ */
+function SolarCells() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 size-full [mask-image:radial-gradient(130%_95%_at_100%_100%,#000_10%,transparent_62%)]"
     >
-      {/* The query only decides the wording and where signing in returns to, so the plain sign-in
-          renders first and the tailored one replaces it as soon as the request arrives. */}
-      <Suspense fallback={<SignIn />}>
-        <SignInFor searchParams={searchParams} />
-      </Suspense>
-    </main>
+      <defs>
+        <pattern id="admin-solar-cells" width="104" height="104" patternUnits="userSpaceOnUse">
+          <path
+            d="M17 3h70l14 14v70l-14 14H17L3 87V17z"
+            fill="#fff"
+            fillOpacity={0.035}
+            stroke="#fff"
+            strokeOpacity={0.16}
+          />
+          <path d="M28 3v98M52 3v98M76 3v98" stroke="#fff" strokeOpacity={0.07} />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#admin-solar-cells)" />
+    </svg>
   );
 }
 
@@ -67,46 +150,42 @@ async function SignInFor({ searchParams }: Props) {
 function SignIn({ next = null, reason }: { next?: string | null; reason?: SignInReason }) {
   const destination = destinationOf(next);
   const title =
-    reason === 'expired' ? 'Sign in again' : reason === 'signed-out' ? 'You’re signed out' : 'Sign in';
-  const lead =
     reason === 'expired'
-      ? `Your session has ended. Sign in to carry on${next ? ' where you left off' : ''}.`
+      ? 'Sign in again'
       : reason === 'signed-out'
-        ? 'Sign in again when you’re ready.'
-        : 'For DC Power staff.';
+        ? 'You’re signed out'
+        : 'Welcome back';
   return (
     <>
-      <div className="w-full max-w-[440px] rounded-[28px] bg-card p-6 shadow-[0_0_0_1px_rgb(11_30_51/0.07),0_40px_80px_-40px_rgb(11_30_51/0.45)] sm:p-10">
-        <div className="flex items-center gap-3">
-          <Link href="/" aria-label="DC Power Uganda, back to the shop" className="rounded-md">
-            <Logo height={40} />
-          </Link>
-          <span className="border-l border-border pl-3 text-sm font-semibold text-muted-foreground">
-            Shop admin
-          </span>
-        </div>
-        <h1 className="mt-8 text-[28px] leading-[1.15] font-bold tracking-[-0.035em] text-balance">
-          {title}
-        </h1>
-        <p className="mt-1.5 text-pretty text-muted-foreground">{lead}</p>
-        {destination ? <ReturnTo {...destination} /> : null}
-        <LoginForm next={next ?? undefined} />
-        <p className="mt-8 border-t border-border pt-5 text-center text-sm text-muted-foreground">
-          <span className="block font-medium text-foreground">Forgot your password?</span>
-          Ask the shop manager to reset it.
-        </p>
-      </div>
-      {reason || next ? null : (
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          Shopping with us?{' '}
-          <Link
-            href="/account/login"
-            className="font-semibold text-primary underline-offset-4 hover:underline"
-          >
-            Customer sign-in
-          </Link>
-        </p>
-      )}
+      <h1 className="text-[28px] leading-[1.1] font-bold tracking-[-0.035em] text-balance md:text-[32px]">
+        {title}
+      </h1>
+      <p className="mt-2 text-pretty text-muted-foreground">
+        {reason === 'expired' ? (
+          `Your session has ended. Sign in to carry on${next ? ' where you left off' : ''}.`
+        ) : reason === 'signed-out' ? (
+          'Sign in again when you’re ready.'
+        ) : next ? (
+          'For DC Power staff.'
+        ) : (
+          <>
+            For DC Power staff. Shopping with us? Use the{' '}
+            <Link
+              href="/account/login"
+              className="font-medium text-primary underline decoration-primary/35 underline-offset-4 hover:decoration-primary"
+            >
+              customer sign-in
+            </Link>
+            .
+          </>
+        )}
+      </p>
+      {destination ? <ReturnTo {...destination} /> : null}
+      <LoginForm next={next ?? undefined} />
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        <span className="block font-medium text-foreground">Forgot your password?</span>
+        Ask the shop manager to reset it.
+      </p>
     </>
   );
 }
@@ -115,9 +194,9 @@ function SignIn({ next = null, reason }: { next?: string | null; reason?: SignIn
 function ReturnTo({ section, page }: Destination) {
   const { name, Icon } = SECTIONS[section];
   return (
-    <div className="mt-5 flex items-center gap-3 rounded-[14px] bg-accent p-3 text-accent-foreground">
+    <div className="mt-6 flex items-center gap-3 rounded-lg bg-accent p-3 text-accent-foreground">
       <span
-        className={`grid size-10 shrink-0 place-items-center rounded-[10px] bg-card text-primary ${SURFACE_RING}`}
+        className={`grid size-10 shrink-0 place-items-center rounded-md bg-card text-primary ${SURFACE_RING}`}
       >
         <Icon aria-hidden="true" className="size-[18px]" />
       </span>
