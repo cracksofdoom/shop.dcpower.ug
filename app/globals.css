@@ -70,6 +70,7 @@
   --color-brand-tint: var(--brand-tint);
   --color-sun: var(--sun);
   --color-sun-strong: var(--sun-strong);
+  --color-sun-tint: var(--sun-tint);
   --color-ink: var(--ink);
   --color-success: var(--success);
   --color-warning: var(--warning);

@@ -8,6 +8,7 @@ import { api } from '@/lib/api/client';
 import { tagsFor } from '@/lib/catalog/tags';
 import { apiErrorMessage, getAdminProduct } from './data';
 import { parseProductForm, type FieldErrors, type ProductInput } from './product-form';
+import { loginHref, safeReturnPath } from './return-path';
 import { ADMIN_COOKIE, ADMIN_COOKIE_PATH, assertAuthorized, requireAdmin } from './session';
 
 export type FormState = {
@@ -41,22 +42,49 @@ function expire(tags: string[]) {
 
 // ---- Session -------------------------------------------------------------
 
-export async function adminLogin(_state: FormState, form: FormData): Promise<FormState> {
+export type LoginState = {
+  /** `fields` means the email or password needs fixing; the others are things the fields cannot fix. */
+  error?: { kind: 'fields' | 'locked' | 'unavailable'; message: string };
+  email?: string;
+};
+
+const UNAVAILABLE = {
+  kind: 'unavailable',
+  message: 'The shop system isn’t responding right now. Wait a minute, then try again.',
+} as const;
+
+export async function adminLogin(_state: LoginState, form: FormData): Promise<LoginState> {
   const email = String(form.get('email') ?? '')
     .trim()
     .toLowerCase();
   const password = String(form.get('password') ?? '');
-  const values = { email };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password || password.length > 256)
-    return { message: 'Enter your email address and password.', values };
+  const next = safeReturnPath(String(form.get('next') ?? ''));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password || password.length > 1024)
+    return { email, error: { kind: 'fields', message: 'Enter your email address and password.' } };
   let result;
   try {
     result = await api.POST('/api/v1/admin/auth/login', { body: { email, password } });
   } catch {
-    return { message: 'The shop API is not responding. Try again in a moment.', values };
+    return { email, error: UNAVAILABLE };
   }
-  if (!result.data)
-    return { message: 'That email and password did not match an admin account.', values };
+  if (!result.data) {
+    const { status } = result.response;
+    // The API allows five attempts per email in a 15-minute window, and a sign-in clears the count.
+    if (status === 429)
+      return {
+        email,
+        error: {
+          kind: 'locked',
+          message:
+            'Too many sign-in attempts for this email. Wait up to 15 minutes, then try again, or ask the shop manager to reset your password.',
+        },
+      };
+    if (status >= 500) return { email, error: UNAVAILABLE };
+    return {
+      email,
+      error: { kind: 'fields', message: 'That email and password don’t match a staff account.' },
+    };
+  }
   const session = result.data.data;
   (await cookies()).set(ADMIN_COOKIE, session.accessToken, {
     httpOnly: true,
@@ -65,7 +93,7 @@ export async function adminLogin(_state: FormState, form: FormData): Promise<For
     path: ADMIN_COOKIE_PATH,
     maxAge: session.expiresIn,
   });
-  redirect('/admin');
+  redirect(next ?? '/admin');
 }
 
 export async function adminLogout() {
@@ -81,7 +109,7 @@ export async function adminLogout() {
     }
   }
   jar.set(ADMIN_COOKIE, '', { path: ADMIN_COOKIE_PATH, maxAge: 0 });
-  redirect('/admin/login');
+  redirect(loginHref(null, 'signed-out'));
 }
 
 // ---- Products ------------------------------------------------------------
@@ -96,7 +124,7 @@ async function uploadImage(file: File, auth: { Authorization: string }): Promise
     body: await file.arrayBuffer(),
     signal: AbortSignal.timeout(20000),
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   const payload = (await response.json().catch(() => null)) as { data?: { id?: string } } | null;
   if (!response.ok || !payload?.data?.id)
     throw new Error(apiErrorMessage(payload, 'The image could not be uploaded.'));
@@ -139,7 +167,7 @@ export async function saveProduct(_state: FormState, form: FormData): Promise<Fo
       headers: auth,
       body: input,
     });
-    assertAuthorized(response);
+    await assertAuthorized(response);
     if (!data)
       return { message: apiErrorMessage(error, `Saving failed (${response.status}).`), values };
     expire(
@@ -157,7 +185,7 @@ export async function saveProduct(_state: FormState, form: FormData): Promise<Fo
     headers: { ...auth, 'Idempotency-Key': key },
     body: input,
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   if (!data)
     return { message: apiErrorMessage(error, `Saving failed (${response.status}).`), values };
   expire(tagsFor({ slug: data.data.slug, category: data.data.category }));
@@ -202,14 +230,14 @@ export async function setProductActive(_state: FormState, form: FormData): Promi
       headers: auth,
       body: rest,
     });
-    assertAuthorized(response);
+    await assertAuthorized(response);
     if (!data) return { message: apiErrorMessage(error, 'The product could not be published.') };
   } else {
     const { error, response } = await api.DELETE('/api/v1/products/{id}', {
       params: { path: { id }, header: { 'Idempotency-Key': key } },
       headers: auth,
     });
-    assertAuthorized(response);
+    await assertAuthorized(response);
     if (!response.ok)
       return { message: apiErrorMessage(error, 'The product could not be hidden.') };
   }
@@ -238,7 +266,7 @@ export async function adjustInventory(_state: FormState, form: FormData): Promis
     headers: auth,
     body: { delta, reason },
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   if (!data) return { message: apiErrorMessage(error, 'Stock could not be updated.') };
 
   const slug = String(form.get('slug') ?? '');
@@ -316,7 +344,7 @@ export async function runOrderAction(_state: FormState, form: FormData): Promise
   } catch {
     return { message: 'The shop API is not responding. Try again in a moment.' };
   }
-  assertAuthorized(result.response);
+  await assertAuthorized(result.response);
   if (!result.response.ok)
     return {
       message: apiErrorMessage(result.error, `That did not work (${result.response.status}).`),

@@ -28,7 +28,7 @@ export async function getAdminProducts(
       },
       headers: auth,
     });
-    assertAuthorized(response);
+    await assertAuthorized(response);
     const page = requireApiData(data, response.status, 'Admin product list');
     products.push(...page.data);
     if (!page.pagination.has_more || offset > 10_000) return products;
@@ -41,7 +41,7 @@ export async function getAdminProduct(auth: Auth, id: string): Promise<AdminProd
     params: { path: { id } },
     headers: auth,
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   if (data) return data.data;
   if (response.status !== 404)
     throw new Error(`Product lookup failed with status ${response.status}`);
@@ -53,7 +53,7 @@ export async function getInventoryHistory(auth: Auth, id: string, limit = 50) {
     params: { path: { id }, query: { limit, offset: 0 } },
     headers: auth,
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   return requireApiData(data, response.status, 'Inventory history');
 }
 
@@ -62,7 +62,7 @@ export async function getAdminOrders(auth: Auth, limit = 50, offset = 0) {
     params: { query: { limit, offset } },
     headers: auth,
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   return requireApiData(data, response.status, 'Admin order list');
 }
 
@@ -71,7 +71,7 @@ export async function getAdminOrder(auth: Auth, id: string): Promise<OrderDetail
     params: { path: { id } },
     headers: auth,
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   if (response.status === 404) return null;
   return requireApiData(data, response.status, 'Admin order').data;
 }
@@ -87,8 +87,8 @@ export async function getOrderDocuments(auth: Auth) {
       headers: auth,
     }),
   ]);
-  assertAuthorized(invoices.response);
-  assertAuthorized(receipts.response);
+  await assertAuthorized(invoices.response);
+  await assertAuthorized(receipts.response);
   return {
     invoices: requireApiData(invoices.data, invoices.response.status, 'Invoices').data,
     receipts: requireApiData(receipts.data, receipts.response.status, 'Receipts').data,

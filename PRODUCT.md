@@ -11,7 +11,7 @@ web
 - **Households first** (confirmed by the owner, 2026-12-10): homeowners in Uganda buying a complete solar system or a few items such as panels, batteries, lights or an inverter. Many are not specialists. They need to know what fits their home, what it costs, whether it is in stock, and whether DC Power can deliver and install it.
 - **Secondary buyers:** solar installers and shop owners who know the specs and may buy in volume.
 - **Device and network:** most visitors use mid-range Android phones on mobile data that is slow or metered. This comes from the owner's build guide, `skill.md`.
-- **Staff:** DC Power staff sign in to the admin console at `/admin` to manage products, stock, orders, payments, invoices and receipts, and the gallery once it exists. They use it on desktop and on phones.
+- **Staff:** DC Power staff sign in to the admin console at `/admin` to manage products, stock, orders, payments, invoices and receipts, and the gallery. They use it on desktop and on phones.
 
 ## Product Purpose
 
@@ -31,12 +31,12 @@ Success means a household on a phone quickly finds a system or part that fits, t
 - **Customers:** shop on phones, often on slow mobile data. Every public page renders complete HTML on the server and works without JavaScript: forms submit and links navigate.
 - **Checkout:** guest checkout with a sealed order key. Mobile money sends a push prompt to the phone that pays, and the order page checks for the payment result for up to 3 minutes.
 - **Documents:** invoices and receipts are PDFs with the logo, made by the API. Customers get them as SMS or email links and can also find them under Account → Documents. Staff issue them from an order in the admin console.
-- **Gallery** (decided 2026-12-10): staff manage gallery media from the admin console through new API routes that the storefront specifies. Until those routes exist, the public gallery reads a local list kept in the repository.
+- **Gallery** (decided 2026-12-10, live 2026-12-11): staff manage gallery entries in the admin console through the API's gallery routes, and the public gallery shows the published ones.
 
 ## Capabilities and Constraints
 
 - **API.** The Rust DC Power Shop API is the source of truth for products, stock, orders, payments, customers, documents and the gallery. Its contract is `openapi.json`; never invent fields. Categories are a fixed enum in that contract.
-- **Image uploads.** Admins upload images through `POST /api/v1/images` (JPEG, PNG or WebP, at most 5 MiB). The storefront serves them through `/shop-image/{id}`. The API has no video or gallery routes yet.
+- **Image uploads.** Admins upload images through `POST /api/v1/images` (JPEG, PNG or WebP, at most 5 MiB). The storefront serves them through `/shop-image/{id}`. Gallery videos are YouTube links; the API stores no video files.
 - **Performance budgets** (from `skill.md`):
   - CSS under 25 KB compressed in total.
   - App JavaScript under 20 KB compressed per page, on top of the framework.
@@ -47,7 +47,6 @@ Success means a household on a phone quickly finds a system or part that fits, t
 - **Client components.** Only those on the build guide's allowlist, which includes a small `Gallery` component for thumbnails and zoom. Anything more needs the owner's approval.
 - **Stack.** Next.js 16.5 App Router with Cache Components. Admin screens use Tailwind v4 and shadcn (base-nova, Base UI). Public pages use plain elements and the global stylesheet.
 - **Open decisions:**
-  - Where gallery videos are hosted: links to a video platform, or uploaded files.
   - The production API, image and CDN hosts.
   - The WhatsApp number.
   - Final delivery, warranty and business-hours copy.

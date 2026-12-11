@@ -280,7 +280,7 @@ The system is mostly flat with soft lift. Surfaces sit on a 1px navy ring at 7% 
 - **Surface ring** (`box-shadow: 0 0 0 1px rgb(11 30 51 / 0.07)`): resting edge of white cards, tiles, checkout fieldsets, and chip-list items. 45% opacity under `prefers-contrast: more`.
 - **Soft** (`box-shadow: 0 10px 30px -18px rgb(11 30 51 / 0.35)`): category tile hover, together with a blue ring at 35%.
 - **Card hover** (`box-shadow: 0 22px 44px -22px rgb(11 30 51 / 0.38)`): product card hover with a 2px lift.
-- **Float** (`box-shadow: 0 24px 48px -28px rgb(11 30 51 / 0.45)`): floating panels. Search suggestions use `0 28px 60px -24px` and the sign-in card uses `0 40px 80px -40px`, both navy at 45%.
+- **Float** (`box-shadow: 0 24px 48px -28px rgb(11 30 51 / 0.45)`): floating panels. Search suggestions use `0 28px 60px -24px` and both sign-in cards (customer and staff) use `0 40px 80px -40px`, both navy at 45%.
 - **Blue button** (`box-shadow: 0 8px 20px -10px rgb(3 107 179 / 0.75)`), **Sun button** (`0 10px 24px -12px rgb(253 198 47 / 0.7)`), **Ink button** (`0 10px 22px -12px rgb(11 30 51 / 0.7)`): each button glows in its own colour.
 - **Play disc** (`box-shadow: 0 6px 18px rgb(11 30 51 / 0.35)`): lifts the disc off any poster.
 - **Focus glow** (`box-shadow: inset 0 0 0 1px rgb(3 107 179 / 0.5), 0 0 0 4px rgb(3 107 179 / 0.12)`): focused search and form inputs.
@@ -292,7 +292,7 @@ The system is mostly flat with soft lift. Surfaces sit on a 1px navy ring at 7% 
 
 ## Shapes
 
-Everything is rounded, and the radius grows with the size of the surface. Controls are full pills (999px): buttons, chips, the search field, header actions, category nav links, pagination, stock and badge pills. Content images (gallery frames, video screens, inputs, search-result rows) use 14px. Small square wells use 10 to 12px: kit thumbnails, category icon wells, notices. Tiles and empty states use 20px. Product cards use 1.35rem, the Tailwind 2xl step derived from the 0.75rem shadcn radius. Large panels use 28px: detail blocks, checkout fieldsets, the footer CTA. The sign-in card uses 32px. Labels on top of imagery are small 8px rounded rectangles, not pills. Circles are kept for the play disc, the add-to-cart button and status dots. Gallery frames are 6:5 on phones, 4:3 on desktop and in tiles, and video screens are 16:9. Photos crop from a point 20% below the top, because most staff photos are portrait phone shots. That keeps heads, wall-mounted equipment and the tops of poles in view.
+Everything is rounded, and the radius grows with the size of the surface. Controls are full pills (999px): buttons, chips, the search field, header actions, category nav links, pagination, stock and badge pills. Content images (gallery frames, video screens, inputs, search-result rows) use 14px. Small square wells use 10 to 12px: kit thumbnails, category icon wells, notices. Tiles and empty states use 20px. Product cards use 1.35rem, the Tailwind 2xl step derived from the 0.75rem shadcn radius. Large panels use 28px: detail blocks, checkout fieldsets, the footer CTA. The customer sign-in card uses 32px; the staff sign-in card is a large panel at 28px. Labels on top of imagery are small 8px rounded rectangles, not pills. Circles are kept for the play disc, the add-to-cart button and status dots. Gallery frames are 6:5 on phones, 4:3 on desktop and in tiles, and video screens are 16:9. Photos crop from a point 20% below the top, because most staff photos are portrait phone shots. That keeps heads, wall-mounted equipment and the tops of poles in view.
 
 ## Components
 
@@ -317,7 +317,7 @@ Rounded, pressable, and sure of themselves.
 - **Product card:** white, 1.35rem radius, surface ring. The media area is a 4:3 wash gradient, with the product image multiplied onto it. Top-left badges are an ink "Featured" pill and a sun discount pill. A white stock pill with a coloured dot sits at the bottom left. Name 15px/600, brand and SKU in muted ink, tabular price, and a 44px blue circular add button (or a muted arrow circle when the product cannot be bought). Hover lifts 2px with the card-hover shadow.
 - **Category tile:** white, 20px radius, surface ring, a blue-tint 44px icon well, and a bottom-right arrow that moves on hover.
 - **Detail block:** a wash panel with a 28px radius, clamp(22px, 3vw, 32px) padding and a 20px/700 heading. The accent variant uses blue tint.
-- **Sign-in card:** white, 32px radius, max 420px wide, the float shadow, and the logo at the top.
+- **Sign-in card (customer account):** white, 32px radius, max 420px wide, the float shadow, and the logo at the top. The staff sign-in card is its sibling; see Admin.
 - **Help band:** no cards. Three columns on the wash ground, divided by 1px lines.
 
 ### Inputs / Fields
@@ -342,6 +342,14 @@ A full-bleed DC blue field. The display headline is white with its last line in 
 
 ### Admin (Operate)
 Admin uses shadcn base-nova on Base UI with lucide icons, on the same token map: primary is DC blue, accent is blue tint, foreground is navy ink, ring is blue, radius is 0.75rem, and the sidebar is #f6f8fb. It inherits the palette but not the storefront's pill-and-ring component CSS.
+
+**Staff sign-in** (`/admin/login`) is the console's front door: the customer sign-in's centred card, wearing the console's own lockup, and it says where signing in leads, so an ended session reads as a pause rather than a restart:
+- The wash ground with a centred white card: max 440px wide, 28px corners, the surface ring and the sign-in float shadow. Padding is 40px, or 24px on phones, where the card sits 16px from the sides and 24px from the top.
+- The card opens with the sidebar's lockup: the logo (a link to the shop), then "Shop admin" in 14px/600 muted ink after a divider. Then the heading at 28px/700, -0.035em, over a muted lead: "Sign in" and "For DC Power staff." on a first visit, "Sign in again" and "Your session has ended…" when a session ends, "You’re signed out" after signing out.
+- When there is a page to go back to, a blue-tint row with 14px corners names it the way the sidebar does: the section's icon in a white 40px well with the surface ring, "You’ll go back to" in 13px, then "Orders › Order details" in 600.
+- Fields are 48px with 14px corners and keep ink text when invalid; the password field holds a Show/Hide button. The submit is a full-width 48px blue pill with the blue button shadow, labelled "Sign in and go back" when there is a page to return to.
+- Below a hairline, the help line: "Forgot your password?" in ink over "Ask the shop manager to reset it." in muted ink. On a first visit, "Shopping with us? Customer sign-in" sits under the card.
+- Errors are borderless tinted Alerts at the top of the form: danger (8% destructive) for a locked email, warning (sun tint, warning ink) when the shop system does not respond. A wrong email or password marks both fields instead.
 
 ## Do's and Don'ts
 

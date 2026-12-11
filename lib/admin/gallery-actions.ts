@@ -37,7 +37,7 @@ async function upload(file: File, auth: { Authorization: string }): Promise<stri
     body: await file.arrayBuffer(),
     signal: AbortSignal.timeout(30000),
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   const payload = (await response.json().catch(() => null)) as { data?: { id?: string } } | null;
   if (!response.ok || !payload?.data?.id)
     throw new Error(apiErrorMessage(payload, 'The photo could not be uploaded.'));
@@ -105,7 +105,7 @@ export async function saveGalleryEntry(
         headers: { ...auth, 'Idempotency-Key': key },
         body: parsed.input,
       });
-  assertAuthorized(result.response);
+  await assertAuthorized(result.response);
   if (!result.data) {
     const status = result.response.status;
     if (editing && status === 404)
@@ -127,7 +127,7 @@ export async function deleteGalleryEntry(form: FormData) {
     params: { path: { id } },
     headers: auth,
   });
-  assertAuthorized(response);
+  await assertAuthorized(response);
   // A 404 means the entry is already gone, which is what was asked for.
   if (!response.ok && response.status !== 404) redirect(`/admin/gallery/${id}?error=delete`);
   updateTag('gallery');

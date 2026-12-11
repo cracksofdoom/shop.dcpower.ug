@@ -13,7 +13,7 @@ export async function getAdminGallery(auth: Auth): Promise<ApiGalleryEntry[]> {
       params: { query: { limit: 100, offset } },
       headers: auth,
     });
-    assertAuthorized(response);
+    await assertAuthorized(response);
     const page = requireApiData(data, response.status, 'Admin gallery list');
     entries.push(...page.data);
     if (!page.pagination.has_more || offset > 5000) return entries;

@@ -1,7 +1,8 @@
 import 'server-only';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import { RETURN_HEADER, loginHref, safeReturnPath, type SignInReason } from './return-path';
 
 export const ADMIN_COOKIE = 'admin-session';
 export const ADMIN_COOKIE_PATH = '/admin';
@@ -21,11 +22,16 @@ export async function getAdminToken(): Promise<string | null> {
 export async function requireAdmin(): Promise<{ token: string; auth: { Authorization: string } }> {
   await connection();
   const token = await getAdminToken();
-  if (!token) redirect('/admin/login');
+  if (!token) return toSignIn();
   return { token, auth: { Authorization: `Bearer ${token}` } };
 }
 
 /** Call after any admin API response: a 401 means the session expired or was revoked. */
-export function assertAuthorized(response: Response): void {
-  if (response.status === 401) redirect('/admin/login?error=expired');
+export async function assertAuthorized(response: Response): Promise<void> {
+  if (response.status === 401) await toSignIn('expired');
+}
+
+/** Sends staff to the sign-in page, which brings them back to the page they asked for (proxy.ts). */
+async function toSignIn(reason?: SignInReason): Promise<never> {
+  redirect(loginHref(safeReturnPath((await headers()).get(RETURN_HEADER)), reason));
 }
