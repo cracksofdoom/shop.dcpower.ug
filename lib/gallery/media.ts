@@ -27,21 +27,9 @@ export function youtubeId(input: string | null | undefined): string | null {
   return id && YOUTUBE_ID.test(id) ? id : null;
 }
 
-/** Local files must sit under /gallery/ in public/, so nothing else on the site can be framed. */
-function localPath(value: string | null | undefined): string | null {
-  if (!value || !value.startsWith('/gallery/') || value.includes('..')) return null;
-  return value;
-}
-
+/** Uploaded photos are served through the image proxy; anything that is not an image id is dropped. */
 export function imageSrc(value: string | null | undefined): string | null {
-  if (!value) return null;
-  if (UUID.test(value)) return `/shop-image/${value}`;
-  return localPath(value);
-}
-
-export function videoFile(value: string | null | undefined): string | null {
-  const path = localPath(value);
-  return path && /\.(mp4|webm)$/i.test(path) ? path : null;
+  return value && UUID.test(value) ? `/shop-image/${value}` : null;
 }
 
 export function youtubePoster(id: string): string {
@@ -63,32 +51,33 @@ export const STAGE_LABEL: Record<MediaStage, string> = {
   other: 'On site',
 };
 
-const STAGE_ORDER: Record<MediaStage, number> = { before: 0, installed: 1, night: 2, other: 3 };
+/** The order the work happened: the bare site, photos from the job, the result, the lights on. */
+const STORY_ORDER: Record<MediaStage, number> = { before: 0, other: 1, installed: 2, night: 3 };
 
 /** A still the page can show: a photo, or a drawn scene on a development sample. */
 function isStill(entry: GalleryEntry, item: GalleryMedia): boolean {
   return item.type === 'image' && (item.image != null || entry.sample === true);
 }
 
-/** The three frames of an installation, in story order: site, system, lights on. */
+/**
+ * Up to three frames for an installation, in the order the work happened. Two or more photos
+ * tagged before, installed or after dark tell the story on their own. With fewer, untagged
+ * photos fill it to three, so a tagged photo is never left out for the first ones uploaded.
+ */
 export function storyFrames(entry: GalleryEntry): GalleryMedia[] {
-  const picked: GalleryMedia[] = [];
-  for (const stage of ['before', 'installed', 'night'] as const) {
-    const frame = entry.media.find((item) => item.stage === stage && isStill(entry, item));
-    if (frame) picked.push(frame);
-  }
-  if (picked.length >= 2) return picked;
-  return entry.media.filter((item) => isStill(entry, item)).slice(0, 3);
+  const stills = entry.media.filter((item) => isStill(entry, item));
+  const tagged = (['before', 'installed', 'night'] as const)
+    .map((stage) => stills.find((item) => item.stage === stage))
+    .filter((item): item is GalleryMedia => item !== undefined);
+  if (tagged.length >= 2) return tagged;
+  const fill = stills.filter((item) => !tagged.includes(item)).slice(0, 3 - tagged.length);
+  return [...tagged, ...fill].sort((a, b) => STORY_ORDER[a.stage] - STORY_ORDER[b.stage]);
 }
 
 export function videosOf(entry: GalleryEntry): GalleryMedia[] {
   return entry.media.filter(
-    (item) => item.type === 'video' && (item.youtubeId || item.file || entry.sample),
+    (item) => item.type === 'video' && (item.youtubeId || entry.sample),
   );
-}
-
-export function sortMedia(media: GalleryMedia[]): GalleryMedia[] {
-  return [...media].sort((a, b) => STAGE_ORDER[a.stage] - STAGE_ORDER[b.stage]);
 }
 
 export function normalizeEntry(entry: ApiGalleryEntry): GalleryEntry {
@@ -105,7 +94,6 @@ export function normalizeEntry(entry: ApiGalleryEntry): GalleryEntry {
     runs: entry.runs ?? [],
     kit: (entry.products ?? []).map((item) => ({
       productId: item.product_id,
-      slug: null,
       quantity: Math.max(1, item.quantity),
     })),
     media: (entry.media ?? [])
@@ -113,13 +101,12 @@ export function normalizeEntry(entry: ApiGalleryEntry): GalleryEntry {
         id: item.id,
         type: item.type,
         stage: item.stage,
-        image: imageSrc(item.image_id),
+        image: item.type === 'image' ? imageSrc(item.image_id) : null,
         youtubeId: item.type === 'video' ? youtubeId(item.video_url) : null,
-        file: item.type === 'video' ? videoFile(item.video_url) : null,
         caption: item.caption,
         alt: item.alt,
       }))
-      .filter((item) => (item.type === 'image' ? item.image : item.youtubeId || item.file)),
+      .filter((item) => (item.type === 'image' ? item.image : item.youtubeId)),
     featured: entry.featured,
   };
 }

@@ -14,7 +14,7 @@ Route `/gallery` (installations, the default view), `/gallery/{products|videos|o
 - Households first, on mid-range Android phones over mobile data. Trade buyers come second.
 - Job: see real systems DC Power's own staff installed, understand what each one powers, then shop the exact kit or talk to the team.
 - Content: installation entries with ordered media. Each media item is tagged with a stage: before, installed, night or other. Entries also carry facts (area at town or district level, system size, date, what the system runs) and the products used (product ids with quantities). Product-media, video and other entries follow the installations.
-- Media is managed in the admin console through proposed API routes; until they exist the page reads the local list.
+- Media is managed in the admin console through the API's gallery routes.
 - Constraints:
   - No fabricated work. Development sample entries are labelled "Sample" and never shown in production.
   - Every view works without JavaScript.

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About DC Power',
@@ -25,7 +26,7 @@ export default function AboutPage() {
           Product availability, pricing and specifications are shown on each product page.
         </p>
         <Link href="/search" className="text-link">
-          Shop products <span aria-hidden="true">→</span>
+          Shop products <ArrowRight aria-hidden="true" />
         </Link>
       </section>
     </main>

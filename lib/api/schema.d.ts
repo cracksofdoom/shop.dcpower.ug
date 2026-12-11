@@ -420,6 +420,94 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/gallery': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List gallery
+     * @description Published entries only: featured first, then newest completed_on.
+     */
+    get: operations['get_api_v1_gallery'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/gallery/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get gallery entry
+     * @description 404 when the entry is missing or unpublished.
+     */
+    get: operations['get_api_v1_gallery_slug'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/gallery': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List all gallery entries
+     * @description Same as List gallery, drafts included.
+     */
+    get: operations['get_api_v1_admin_gallery'];
+    put?: never;
+    /**
+     * Create gallery entry
+     * @description 409 for a duplicate slug; 422 for an unknown product_id or image_id, or a video_url that is not YouTube. Media ids are assigned by the server.
+     */
+    post: operations['post_api_v1_admin_gallery'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/gallery/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    /**
+     * Replace gallery entry
+     * @description Replaces the whole entry. Media get new ids on every write.
+     */
+    put: operations['put_api_v1_admin_gallery_id'];
+    post?: never;
+    /**
+     * Delete gallery entry
+     * @description Delete gallery entry
+     */
+    delete: operations['delete_api_v1_admin_gallery_id'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/orders': {
     parameters: {
       query?: never;
@@ -1387,6 +1475,94 @@ export interface components {
       /** @enum {string} */
       status: 'issued' | 'void';
     };
+    GalleryProduct: {
+      /** Format: uuid */
+      product_id: string;
+      /** Format: int64 */
+      quantity: number;
+    };
+    GalleryMediaInput: {
+      /** @enum {string} */
+      type: 'image' | 'video';
+      /**
+       * @description At most one image each for before, installed and night
+       * @enum {string}
+       */
+      stage: 'before' | 'installed' | 'night' | 'other';
+      /**
+       * Format: uuid
+       * @description Required for images: an id from POST /api/v1/images
+       */
+      image_id?: string | null;
+      /** @description Required for videos: a YouTube link, stored as https://www.youtube.com/watch?v={id} */
+      video_url?: string | null;
+      caption?: string | null;
+      alt?: string | null;
+    };
+    GalleryMedia: {
+      /** Format: uuid */
+      id: string;
+      /** @enum {string} */
+      type: 'image' | 'video';
+      /**
+       * @description At most one image each for before, installed and night
+       * @enum {string}
+       */
+      stage: 'before' | 'installed' | 'night' | 'other';
+      /**
+       * Format: uuid
+       * @description Required for images: an id from POST /api/v1/images
+       */
+      image_id: string | null;
+      /** @description Required for videos: a YouTube link, stored as https://www.youtube.com/watch?v={id} */
+      video_url: string | null;
+      caption: string | null;
+      alt: string | null;
+    };
+    GalleryEntryInput: {
+      slug: string;
+      /** @enum {string} */
+      kind: 'installation' | 'product' | 'other';
+      title: string;
+      summary?: string | null;
+      /** @description Blank lines separate paragraphs */
+      story?: string | null;
+      /** @description Town or district only */
+      location?: string | null;
+      system_size?: string | null;
+      /** Format: date */
+      completed_on?: string | null;
+      runs?: string[];
+      products?: components['schemas']['GalleryProduct'][];
+      featured?: boolean;
+      published?: boolean;
+      media?: components['schemas']['GalleryMediaInput'][];
+    };
+    GalleryEntry: {
+      /** Format: uuid */
+      id: string;
+      slug: string;
+      /** @enum {string} */
+      kind: 'installation' | 'product' | 'other';
+      title: string;
+      summary: string | null;
+      /** @description Blank lines separate paragraphs */
+      story: string | null;
+      /** @description Town or district only */
+      location: string | null;
+      system_size: string | null;
+      /** Format: date */
+      completed_on: string | null;
+      runs: string[];
+      products: components['schemas']['GalleryProduct'][];
+      featured: boolean;
+      published: boolean;
+      media: components['schemas']['GalleryMedia'][];
+      /** Format: date-time */
+      created_at: string;
+      /** Format: date-time */
+      updated_at: string;
+    };
     WebhookPayload: {
       data: {
         transaction: {
@@ -2295,6 +2471,305 @@ export interface operations {
           'image/png': string;
           'image/webp': string;
         };
+      };
+      /** @description Error */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  get_api_v1_gallery: {
+    parameters: {
+      query?: {
+        /** @description installation, product or other */
+        kind?: 'installation' | 'product' | 'other';
+        /** @description 1 to 100 */
+        limit?: number;
+        /** @description Nonnegative offset */
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            data: components['schemas']['GalleryEntry'][];
+            pagination: components['schemas']['Pagination'];
+          };
+        };
+      };
+      /** @description Error */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  get_api_v1_gallery_slug: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        /** @description slug path value */
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            data: components['schemas']['GalleryEntry'];
+          };
+        };
+      };
+      /** @description Error */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  get_api_v1_admin_gallery: {
+    parameters: {
+      query?: {
+        /** @description installation, product or other */
+        kind?: 'installation' | 'product' | 'other';
+        /** @description 1 to 100 */
+        limit?: number;
+        /** @description Nonnegative offset */
+        offset?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            data: components['schemas']['GalleryEntry'][];
+            pagination: components['schemas']['Pagination'];
+          };
+        };
+      };
+      /** @description Error */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  post_api_v1_admin_gallery: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        /**
+         * @example {
+         *       "slug": "home-system-mukono",
+         *       "kind": "installation",
+         *       "title": "Home system",
+         *       "summary": "Panels on the back roof, battery and inverter in the store room.",
+         *       "story": "Longer text. Blank lines separate paragraphs.",
+         *       "location": "Mukono",
+         *       "system_size": "2.4 kW",
+         *       "completed_on": "2026-11-20",
+         *       "runs": [
+         *         "8 lights",
+         *         "a TV",
+         *         "phone charging"
+         *       ],
+         *       "products": [
+         *         {
+         *           "product_id": "{{productId}}",
+         *           "quantity": 4
+         *         }
+         *       ],
+         *       "media": [
+         *         {
+         *           "type": "image",
+         *           "stage": "before",
+         *           "image_id": "{{imageId}}",
+         *           "alt": "Bare iron-sheet roof before the work"
+         *         },
+         *         {
+         *           "type": "video",
+         *           "stage": "other",
+         *           "video_url": "https://youtu.be/XXXXXXXXXXX",
+         *           "caption": "Walk-through"
+         *         }
+         *       ],
+         *       "featured": false,
+         *       "published": true
+         *     }
+         */
+        'application/json': components['schemas']['GalleryEntryInput'];
+      };
+    };
+    responses: {
+      /** @description Success */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            data: components['schemas']['GalleryEntry'];
+          };
+        };
+      };
+      /** @description Error */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  put_api_v1_admin_gallery_id: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Optional UUID for retry-safe admin writes */
+        'Idempotency-Key'?: string;
+      };
+      path: {
+        /** @description id path value */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        /**
+         * @example {
+         *       "slug": "home-system-mukono",
+         *       "kind": "installation",
+         *       "title": "Home system",
+         *       "summary": "Panels on the back roof, battery and inverter in the store room.",
+         *       "story": "Longer text. Blank lines separate paragraphs.",
+         *       "location": "Mukono",
+         *       "system_size": "2.4 kW",
+         *       "completed_on": "2026-11-20",
+         *       "runs": [
+         *         "8 lights",
+         *         "a TV",
+         *         "phone charging"
+         *       ],
+         *       "products": [
+         *         {
+         *           "product_id": "{{productId}}",
+         *           "quantity": 4
+         *         }
+         *       ],
+         *       "media": [
+         *         {
+         *           "type": "image",
+         *           "stage": "before",
+         *           "image_id": "{{imageId}}",
+         *           "alt": "Bare iron-sheet roof before the work"
+         *         },
+         *         {
+         *           "type": "video",
+         *           "stage": "other",
+         *           "video_url": "https://youtu.be/XXXXXXXXXXX",
+         *           "caption": "Walk-through"
+         *         }
+         *       ],
+         *       "featured": false,
+         *       "published": true
+         *     }
+         */
+        'application/json': components['schemas']['GalleryEntryInput'];
+      };
+    };
+    responses: {
+      /** @description Success */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            data: components['schemas']['GalleryEntry'];
+          };
+        };
+      };
+      /** @description Error */
+      default: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  delete_api_v1_admin_gallery_id: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Optional UUID for retry-safe admin writes */
+        'Idempotency-Key'?: string;
+      };
+      path: {
+        /** @description id path value */
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description No content */
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Error */
       default: {

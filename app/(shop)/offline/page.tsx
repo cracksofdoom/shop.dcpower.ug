@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'You’re offline',
@@ -11,7 +12,7 @@ export default function OfflinePage() {
       <h1>You’re offline right now.</h1>
       <p>Reconnect to continue browsing the latest products and availability.</p>
       <Link href="/" className="button">
-        Try the shop again <span aria-hidden="true">→</span>
+        Try the shop again <ArrowRight aria-hidden="true" />
       </Link>
     </main>
   );

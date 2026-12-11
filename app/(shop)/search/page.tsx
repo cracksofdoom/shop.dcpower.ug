@@ -5,6 +5,8 @@ import { redirect } from 'next/navigation';
 import { CATEGORIES } from '@/lib/catalog/category';
 import { getAllProducts } from '@/lib/catalog/data';
 import { ProductCard } from '@/components/product-card';
+import { CategoryIcon } from '@/components/category-icon';
+import { ArrowUpRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Search products',
@@ -55,11 +57,11 @@ async function SearchResults({ searchParams }: Props) {
           {CATEGORIES.map((category) => (
             <Link className="category-tile" key={category.slug} href={`/c/${category.slug}`}>
               <span className="category-tile__icon" aria-hidden="true">
-                ↗
+                <CategoryIcon category={category.label} strokeWidth={1.5} />
               </span>
               <span className="category-tile__label">{category.label}</span>
               <span className="category-tile__arrow" aria-hidden="true">
-                →
+                <ArrowUpRight strokeWidth={2} />
               </span>
             </Link>
           ))}

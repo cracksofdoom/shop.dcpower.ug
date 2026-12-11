@@ -5,6 +5,7 @@ import { api } from '@/lib/api/client';
 import { getCustomerToken } from '@/lib/auth/session';
 import { ugx } from '@/lib/format';
 import { Suspense } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Your orders', robots: { index: false, follow: false } };
 async function AccountOrdersContent() {
@@ -45,7 +46,7 @@ async function AccountOrdersContent() {
           browser used at checkout.
           <p>
             <Link href="/search" className="text-link">
-              Browse the catalogue <span aria-hidden="true">→</span>
+              Browse the catalogue <ArrowRight aria-hidden="true" />
             </Link>
           </p>
         </div>

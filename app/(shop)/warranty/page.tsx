@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Warranty and support',
@@ -25,7 +26,7 @@ export default function WarrantyPage() {
           understanding compatibility or warranty terms, contact our team before placing your order.
         </p>
         <Link href="/contact" className="text-link">
-          Ask us a question <span aria-hidden="true">→</span>
+          Ask us a question <ArrowRight aria-hidden="true" />
         </Link>
       </section>
     </main>

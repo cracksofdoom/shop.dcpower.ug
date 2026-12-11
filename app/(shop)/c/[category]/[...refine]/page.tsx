@@ -7,6 +7,7 @@ import { getCategoryProducts } from '@/lib/catalog/data';
 import { parseRefinements } from '@/lib/catalog/refine';
 import { brandSlug } from '@/lib/catalog/refine';
 import { ProductCard } from '@/components/product-card';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 
 type Props = { params: Promise<{ category: string; refine: string[] }> };
 const PER_PAGE = 24;
@@ -134,19 +135,20 @@ async function CategoryContent({ params }: Props) {
                 href={refine(1, 'price-asc')}
                 aria-current={filters.sort === 'price-asc' ? 'page' : undefined}
               >
-                Price ↑
+                Lowest price
               </Link>
               <Link
                 href={refine(1, 'price-desc')}
                 aria-current={filters.sort === 'price-desc' ? 'page' : undefined}
               >
-                Price ↓
+                Highest price
               </Link>
               <Link
                 href={refine(1, filters.sort, !filters.stock)}
                 aria-current={filters.stock ? 'page' : undefined}
               >
-                {filters.stock ? 'In stock ✓' : 'In stock'}
+                {filters.stock && <Check aria-hidden="true" />}
+                In stock
               </Link>
             </div>
           </div>
@@ -166,7 +168,7 @@ async function CategoryContent({ params }: Props) {
             <nav className="pagination" aria-label="Product pages">
               {page > 1 && (
                 <Link href={refine(page - 1)} rel="prev">
-                  ← Previous
+                  <ArrowLeft aria-hidden="true" /> Previous
                 </Link>
               )}
               <span>
@@ -174,7 +176,7 @@ async function CategoryContent({ params }: Props) {
               </span>
               {page < totalPages && (
                 <Link href={refine(page + 1)} rel="next">
-                  Next →
+                  Next <ArrowRight aria-hidden="true" />
                 </Link>
               )}
             </nav>

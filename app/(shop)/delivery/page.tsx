@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Delivery information',
@@ -28,7 +29,7 @@ export default function DeliveryPage() {
         <p>
           Need to check a delivery location before ordering?{' '}
           <Link href="/contact" className="text-link">
-            Contact our team <span aria-hidden="true">→</span>
+            Contact our team <ArrowRight aria-hidden="true" />
           </Link>
         </p>
       </section>

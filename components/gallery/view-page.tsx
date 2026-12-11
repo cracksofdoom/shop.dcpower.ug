@@ -10,7 +10,7 @@ import { MediaTile, VideoTile } from './tiles';
 export const VIEW_COPY: Record<GalleryView, { title: string; lede: string }> = {
   installations: {
     title: 'Before and after',
-    lede: 'Each installation in three frames: the site, the finished system, and the lights on after dark. All of it is our own team’s work.',
+    lede: 'Real systems, installed by our own team.',
   },
   products: {
     title: 'Products at work',
@@ -44,9 +44,9 @@ export async function GalleryViewPage({ view }: { view: GalleryView }) {
 
       {source === 'samples' && (
         <p className="site-width gallery-notice" role="note">
-          Development preview: these entries are drawn samples and never appear on the live site.
-          Add real work in <code>lib/gallery/local.ts</code>, or in Admin, Gallery once the API
-          serves it.
+          Development preview: nothing is published in the gallery yet, so these entries are drawn
+          samples. They never appear on the live site. Publish real work in{' '}
+          <Link href="/admin/gallery">Admin, Gallery</Link>.
         </p>
       )}
 
@@ -73,8 +73,8 @@ export async function GalleryViewPage({ view }: { view: GalleryView }) {
         </div>
       ) : view === 'installations' ? (
         <div className="story-list">
-          {entries.map((entry) => (
-            <InstallationStory key={entry.id} entry={entry} />
+          {entries.map((entry, index) => (
+            <InstallationStory key={entry.id} entry={entry} lead={index === 0} />
           ))}
         </div>
       ) : view === 'videos' ? (
@@ -87,8 +87,8 @@ export async function GalleryViewPage({ view }: { view: GalleryView }) {
         </div>
       ) : (
         <div className="site-width tile-grid">
-          {entries.map((entry) => (
-            <MediaTile key={entry.id} entry={entry} />
+          {entries.map((entry, index) => (
+            <MediaTile key={entry.id} entry={entry} load={index === 0 ? 'high' : undefined} />
           ))}
         </div>
       )}
@@ -96,13 +96,12 @@ export async function GalleryViewPage({ view }: { view: GalleryView }) {
   );
 }
 
-export function GalleryViewFallback({ view }: { view: GalleryView }) {
-  const copy = VIEW_COPY[view];
+/** Only seen on a URL that was not prerendered, which is about to become the not-found page. */
+export function GalleryViewFallback() {
   return (
     <main id="main-content" className="gallery-page" aria-busy="true">
       <header className="site-width gallery-head">
-        <h1>{copy.title}</h1>
-        <p>{copy.lede}</p>
+        <h1>Gallery</h1>
       </header>
       <div className="site-width gallery-loading" aria-hidden="true" />
       <span className="sr-only">Loading the gallery…</span>

@@ -600,6 +600,9 @@
   .section--muted {
     background: var(--wash);
   }
+  .section:not(.section--muted) + .section:not(.section--muted) {
+    padding-top: 0;
+  }
   .section-heading {
     display: flex;
     align-items: end;
@@ -1077,6 +1080,16 @@
   .pagination [aria-current='page'] {
     background: var(--ink);
     color: #fff;
+  }
+  .sort-links a,
+  .pagination a {
+    gap: 6px;
+  }
+  .sort-links a svg,
+  .pagination a svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
   }
 
   /* ---------- Product details ---------- */
@@ -2592,15 +2605,13 @@
   }
 }
 
-/* ---------- Gallery: before, after, after dark ----------
-   .impeccable/surfaces/app-shop-gallery-page-tsx.md. Sun is reserved for the lights on after
-   dark and the play disc; everything else is ink, DC blue and hairlines on white. */
+/* ---------- Gallery: before, after, after dark ---------- */
 @layer components {
   .gallery-page {
-    padding-block: clamp(20px, 4vw, 40px) clamp(56px, 8vw, 96px);
+    padding-block: clamp(16px, 4vw, 40px) clamp(56px, 8vw, 96px);
   }
   .gallery-head {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .gallery-head h1 {
     margin: 0 0 6px;
@@ -2617,24 +2628,20 @@
     font-size: 15px;
     line-height: 1.45;
   }
+  /* All four views stay visible: one row on a 390px phone, wrapping on narrower ones. */
   .gallery-filters {
     display: flex;
-    gap: 8px;
-    margin: 16px -16px 0;
-    padding-inline: 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .gallery-filters::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
   }
   .gallery-filters a {
     display: inline-flex;
-    min-height: 40px;
+    min-height: 36px;
     flex: none;
     align-items: center;
-    gap: 7px;
-    padding: 0 15px;
+    gap: 6px;
+    padding: 0 12px;
     border-radius: 999px;
     box-shadow: inset 0 0 0 1px var(--chip-line);
     color: var(--ink);
@@ -2654,9 +2661,14 @@
   }
   .gallery-filters__count {
     color: var(--muted-ink);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 600px) {
+    .gallery-filters__count {
+      display: none;
+    }
   }
   .gallery-filters a[aria-current='page'] .gallery-filters__count {
     color: rgb(255 255 255 / 0.78);
@@ -2685,6 +2697,8 @@
   }
   .frame__image {
     object-fit: cover;
+    /* Phone photos keep their subject high: heads, wall-mounted kit, roofs, the top of a pole. */
+    object-position: 50% 20%;
   }
   .frame__label,
   .frame__sample {
@@ -2709,6 +2723,42 @@
     font-weight: 700;
   }
 
+  /* The after-dark frame warms into its lights as it comes into view: sideways in the phone
+     strip, down the page on a desktop. It starts dim but visible and ends on the photo as shot. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .frame--night {
+        view-timeline: --night inline;
+      }
+      .frame--night > .frame__image,
+      .frame--night > .scene {
+        animation: night-warm linear both;
+        animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+        animation-timeline: --night;
+        animation-range: entry 25% entry 100%;
+      }
+      @media (min-width: 900px) {
+        .frame--night {
+          view-timeline: --night block;
+        }
+        .frame--night > .frame__image,
+        .frame--night > .scene {
+          animation-range: entry 0% cover 40%;
+        }
+        /* The first story on the gallery, and the story on an entry's own page, load with the
+           night frame already in view: it warms once on arrival instead of on scroll. */
+        .story-list > .story:first-child .frame--night > .frame__image,
+        .story-list > .story:first-child .frame--night > .scene,
+        .gallery-entry > .story .frame--night > .frame__image,
+        .gallery-entry > .story .frame--night > .scene {
+          animation: night-warm 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+          animation-timeline: auto;
+          animation-range: normal;
+        }
+      }
+    }
+  }
+
   /* Drawn scenes, development samples only */
   .scene {
     position: absolute;
@@ -2723,9 +2773,9 @@
   }
   .scene__roof {
     right: -10%;
-    bottom: 0;
+    bottom: -40%;
     left: -10%;
-    height: 58%;
+    height: 98%;
     background: #7a4b3a;
     transform: skewY(-12deg);
     transform-origin: left;
@@ -2857,9 +2907,9 @@
   }
   .story__body {
     display: grid;
-    gap: 18px;
+    gap: 14px;
     width: min(1220px, calc(100% - 48px));
-    margin: 14px auto 0;
+    margin: 12px auto 0;
   }
   .story__title {
     margin: 0 0 2px;
@@ -2891,7 +2941,7 @@
     font-size: 13.5px;
   }
   .story__runs {
-    margin: 10px 0 0;
+    margin: 8px 0 0;
     font-size: 15px;
     line-height: 1.45;
   }
@@ -2924,7 +2974,7 @@
     grid-template-columns: 44px minmax(0, 1fr) auto;
     align-items: center;
     gap: 12px;
-    padding-block: 9px;
+    padding-block: 8px;
     border-top: 1px solid var(--hairline);
   }
   .kit-row__thumb {
@@ -2942,14 +2992,10 @@
     object-fit: contain;
     mix-blend-mode: multiply;
   }
-  .kit-row__thumb .product-art > span {
-    width: 36px;
-    height: 36px;
-    box-shadow: none;
-  }
-  .kit-row__thumb .product-art svg {
-    width: 20px;
-    height: 20px;
+  .kit-row__thumb > svg {
+    width: 22px;
+    height: 22px;
+    color: var(--brand);
   }
   .kit-row__name {
     display: flex;
@@ -2960,7 +3006,11 @@
     line-height: 1.3;
   }
   .kit-row__name a {
+    display: -webkit-box;
+    overflow: hidden;
     color: var(--ink);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
   .kit-row__name a:hover {
     color: var(--brand);
@@ -2974,10 +3024,19 @@
     font-variant-numeric: tabular-nums;
   }
   .kit-row__price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
     font-size: 14px;
     font-weight: 750;
+    line-height: 1.3;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+  .kit-row__price small {
+    color: var(--muted-ink);
+    font-size: 12px;
+    font-weight: 450;
   }
   .story__kit-total {
     display: flex;
@@ -3166,14 +3225,79 @@
   .text-link--back:hover > svg {
     transform: translateX(-3px);
   }
+  .doc-list {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .doc-list li + li {
+    border-top: 1px solid var(--hairline);
+  }
+  .doc-list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    padding-block: 12px;
+    color: var(--ink);
+  }
+  .doc-list a:hover .doc-list__number {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .doc-list__number {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+  }
+  .doc-list__number svg {
+    width: 15px;
+    height: 15px;
+    color: var(--muted-ink);
+  }
+  .doc-list__meta {
+    grid-column: 1;
+    color: var(--muted-ink);
+    font-size: 13.5px;
+  }
+  .doc-list__total {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .doc-list .is-void .doc-list__total {
+    color: var(--muted-ink);
+    text-decoration: line-through;
+  }
+  .gallery-teaser .section-heading p {
+    max-width: 52ch;
+    margin: 6px 0 0;
+    color: var(--muted-ink);
+  }
+  .story__body--compact {
+    margin-top: 12px;
+  }
 
+  /* Desktop: every frame is a third of the row, so a story with one or two frames keeps the
+     scale of a full one, and its facts and kit move up into the free columns. */
   @media (min-width: 900px) {
+    .story {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 12px;
+      width: min(1220px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+    .story__frames {
+      grid-column: 1 / -1;
+    }
     .story__strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      width: min(1220px, calc(100% - 48px));
-      margin-inline: auto;
       padding: 0;
       overflow: visible;
     }
@@ -3187,15 +3311,45 @@
       display: none;
     }
     .story__body {
+      grid-column: 1 / -1;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
       gap: 48px;
-      margin-top: 20px;
+      width: auto;
+      margin: 0;
+    }
+    .story[data-frames='2'] .story__frames {
+      grid-column: span 2;
+    }
+    .story[data-frames='2'] .story__strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .story[data-frames='2'] .story__body {
+      grid-column: 3;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 20px;
+      padding-left: 12px;
+    }
+    .story[data-frames='1'] .story__frames {
+      grid-column: span 1;
+    }
+    .story[data-frames='1'] .story__strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .story[data-frames='1'] .story__body {
+      grid-column: 2 / -1;
+      padding-left: 12px;
     }
     .story__title {
       font-size: 24px;
     }
   }
   @media (max-width: 720px) {
+    /* The listing keeps a phone's first screen for the frames, the facts and the kit; the
+       summary stays on each entry's own page. */
+    .story-list .story__summary {
+      display: none;
+    }
     .story__strip {
       padding-inline: 16px;
       scroll-padding-inline: 16px;
@@ -3214,5 +3368,32 @@
     to {
       transform: translateX(calc((var(--frames) - 1) * 28px));
     }
+  }
+  @keyframes night-warm {
+    from {
+      filter: brightness(0.62) saturate(0.45);
+    }
+    to {
+      filter: none;
+    }
+  }
+
+  /* Gallery pages: the closing call to action sits on white with the blue button. */
+  body:has(.gallery-page) .footer-cta {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  body:has(.gallery-page) .footer-cta p {
+    color: var(--muted-ink);
+  }
+  body:has(.gallery-page) .footer-cta :focus-visible {
+    outline-color: var(--brand);
+  }
+  body:has(.gallery-page) .footer-cta .button--ink {
+    background: var(--brand);
+    box-shadow: 0 8px 20px -10px rgb(3 107 179 / 0.75);
+  }
+  body:has(.gallery-page) .footer-cta .button--ink:hover {
+    background: var(--brand-strong);
   }
 }

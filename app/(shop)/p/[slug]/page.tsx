@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { ProductCard } from '@/components/product-card';
 import { addToCart } from '@/lib/cart/actions';
+import { SHARE_BASE, SHARE_IMAGE } from '@/lib/share';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,11 +27,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return { title: 'Product not found' };
+  const image = productImage(product);
   return {
     title: product.name,
     description: product.summary,
     alternates: { canonical: `/p/${product.slug}` },
-    openGraph: { title: product.name, description: product.summary, type: 'website' },
+    openGraph: {
+      ...SHARE_BASE,
+      type: 'website',
+      title: product.name,
+      description: product.summary,
+      images: image ? [{ url: image, alt: product.name }] : [SHARE_IMAGE],
+    },
   };
 }
 

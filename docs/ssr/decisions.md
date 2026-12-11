@@ -22,6 +22,39 @@
 - Client components added beyond the skill's allowlist: the exploded-view hero stage (springs, drag, momentum; disabled under reduced motion), the admin forms and nav, and `error.tsx` / `global-error.tsx` (required to be client components). In 16.5 error boundaries receive `retry`, not `reset`.
 - Unit tests use Vitest 4 (`npm test`). Vitest 5 requires `@types/node` 22 or later, and the project is on 20.
 
+### Brand and sharing
+
+- The brand colour is the logo's blue (`--brand #036bb3`) and the accent is its sun yellow (`--sun #fdc62f`). Both replace the earlier green. Tokens live in the `:root` block of `app/globals.css`.
+- The owner's `logo.jpeg` is a transparent PNG despite its extension. `components/logo.tsx` serves cropped 2:1 WebP copies from `public/brand/`: `logo-176.webp` and `logo-264.webp`, used for 1x to 3x screens.
+- `og.png` is the same image. It is flattened onto white as `app/opengraph-image.png` (499×500). The image is square, so link previews use Twitter's `summary` card rather than `summary_large_image`.
+- `app/favicon.ico` is served unchanged. The supplied `favicon.svg` is not used, because it is a black one-colour trace that disappears on dark browser tabs and is unreadable at 16 px.
+- In 16.5, a page that sets its own `openGraph` replaces the root's whole `openGraph` object, which drops the image from `app/opengraph-image.png`. Such pages pass an image explicitly: the product or cover image, or else `SHARE_IMAGE` from `lib/share.ts`.
+
+### Gallery
+
+- Routes:
+  - `/gallery` shows installations as Before, Installed and After dark frames, each with its kit list.
+  - `/gallery/[view]` shows products, videos and other media.
+  - `/gallery/[view]/[slug]` is one entry's page.
+  - `/gallery/installations` redirects permanently to `/gallery` through `redirects()` in `next.config.ts`. A `redirect()` inside a Suspense boundary would stream a 200 with a meta refresh instead.
+- Unknown views and slugs render the not-found UI with a 200 status and `noindex`. This is 16.5's documented streaming behaviour.
+- Data:
+  - The data comes from `GET /api/v1/gallery`, through the typed API client. The contract is in `docs/api/gallery.md`.
+  - The shop keeps the API's order: featured first, then the most recently finished.
+  - A failed read throws, so an outage never caches an empty gallery over a full one.
+  - In development only, a gallery with nothing published shows drawn samples marked "Sample", with a note that points to the admin screen. Production never shows samples.
+  - Reads use `cacheLife('content')` with the tag `gallery`. Admin saves call `updateTag('gallery')`.
+- The header and footer Gallery links and the home page's "Before and after" section appear only once the gallery has entries, so the live site never links to an empty gallery.
+- Each story's kit list, which shows live prices, renders inside Suspense. It reads `getAllProducts`, whose `catalog` cache life of 30 s stale keeps it out of the static shell. Read outside Suspense, it raised the `instant-shell-url-data` insight, which mentions only params and search params even though no URL data was involved.
+- "Add this kit to cart" posts to `addKitToCart`. That action reads at most 20 kit lines and caps the cart at 30 lines and 99 of any one item.
+- Video:
+  - YouTube posters are plain links to youtube.com, so they work without JavaScript. With JavaScript, a click swaps in a `youtube-nocookie.com` iframe. The CSP allows that site in `frame-src`.
+  - `components/client/youtube-player.tsx` joins the client-component allowlist.
+- Admin photos:
+  - The browser shrinks each photo to at most 1600 px (WebP, with JPEG as the fallback).
+  - Each photo uploads on its own through a server action to `POST /api/v1/images`, which keeps every request under the default 1 MB Server Action body limit. That limit was not raised.
+  - Saving sends only image ids. Before it saves, the action checks the web address against the admin list, so a taken one shows on its field and names the entry that uses it.
+
 ## Open items
 
 - Confirm the production API and image hostnames and the CDN/edge configuration before deployment. `API_BASE_URL` defaults to `http://localhost:5000` for local development.
@@ -31,3 +64,8 @@
 - Set a unique `ORDER_KEY_SECRET` in production before guest checkout is enabled.
 - Product updates cannot invalidate the cache immediately until the Rust API sends a signed revalidation webhook. The endpoint and CDN purge provider still need production configuration.
 - Live API sample data was not available in the repository, and no API URL was supplied. Image URL normalization is based only on the contract's `images` and `imageId` fields.
+- The API's `openapi.json`, regenerated with the gallery routes, lost some payment definitions: `payment_phone` on `Order`, `PayOrderInput`, and the payment route's 200 response and customer-token option. The generator script does not define them, but the API still behaves as they describe. The shop's `openapi.json` keeps them. Until the generator is fixed, copy only the gallery parts from a newer API spec.
+- The gallery needs real material:
+  - For each installation, three photos taken from the same spot: before, installed and after dark.
+  - Product and team photos, and YouTube links for any videos.
+  - Each customer's permission to show their property. Name only the town or district, never the customer.

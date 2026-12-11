@@ -16,7 +16,7 @@ function PlayDisc() {
   );
 }
 
-/** A YouTube facade, a self-hosted MP4 or, on development samples, a drawn poster. */
+/** A YouTube facade or, on development samples, a drawn poster. */
 export function VideoTile({ entry, media }: { entry: GalleryEntry; media: GalleryMedia }) {
   const title = media.caption ?? entry.title;
   return (
@@ -35,17 +35,6 @@ export function VideoTile({ entry, media }: { entry: GalleryEntry; media: Galler
             <PlayDisc />
             <span className="sr-only">Play video: {title}</span>
           </YouTubePlayer>
-        ) : media.file ? (
-          <video
-            className="video-tile__player"
-            src={media.file}
-            controls
-            preload="none"
-            playsInline
-            poster={entry.media.find((item) => item.image)?.image ?? undefined}
-          >
-            <a href={media.file}>Download the video</a>
-          </video>
         ) : (
           <span className="video-tile__poster">
             <SampleScene stage="installed" />
@@ -63,7 +52,7 @@ export function VideoTile({ entry, media }: { entry: GalleryEntry; media: Galler
 }
 
 /** Product photos and other media: the first still, its caption, and where it leads. */
-export function MediaTile({ entry }: { entry: GalleryEntry }) {
+export function MediaTile({ entry, load }: { entry: GalleryEntry; load?: 'high' }) {
   const still = entry.media.find((item) => item.type === 'image');
   const href = `/gallery/${kindToView(entry.kind)}/${entry.slug}`;
   return (
@@ -74,6 +63,7 @@ export function MediaTile({ entry }: { entry: GalleryEntry }) {
           media={still}
           sizes="(min-width: 900px) 390px, (min-width: 560px) 50vw, 100vw"
           label={still.stage !== 'other'}
+          load={load}
         />
       ) : null}
       <div className="tile-caption">

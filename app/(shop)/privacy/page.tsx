@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Privacy notice',
@@ -29,7 +30,7 @@ export default function PrivacyPage() {
         <p>
           For privacy questions,{' '}
           <Link href="/contact" className="text-link">
-            contact our team <span aria-hidden="true">→</span>
+            contact our team <ArrowRight aria-hidden="true" />
           </Link>
           .
         </p>

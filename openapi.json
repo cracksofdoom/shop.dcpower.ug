@@ -3,7 +3,7 @@
   "info": {
     "title": "DC Power Shop API",
     "version": "0.2.0",
-    "description": "Solar catalog, inventory, customer and guest orders, payments, PDF invoices and receipts, and JWT authentication. Create an admin with `make admin-create EMAIL=you@example.com`. All money values are integer UGX. JSON success responses use data; paginated lists also include pagination. Errors use error.code and error.message."
+    "description": "Solar catalog, installation gallery, inventory, customer and guest orders, payments, PDF invoices and receipts, and JWT authentication. Create an admin with `make admin-create EMAIL=you@example.com`. All money values are integer UGX. JSON success responses use data; paginated lists also include pagination. Errors use error.code and error.message."
   },
   "servers": [
     {
@@ -29,6 +29,9 @@
     },
     {
       "name": "Images"
+    },
+    {
+      "name": "Gallery"
     },
     {
       "name": "Orders"
@@ -1411,6 +1414,482 @@
               "type": "string",
               "format": "uuid"
             }
+          }
+        ]
+      }
+    },
+    "/api/v1/gallery": {
+      "get": {
+        "tags": [
+          "Gallery"
+        ],
+        "summary": "List gallery",
+        "description": "Published entries only: featured first, then newest completed_on.",
+        "operationId": "get_api_v1_gallery",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GalleryEntry"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "pagination"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "description": "installation, product or other",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "installation",
+                "product",
+                "other"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1 to 100",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Nonnegative offset",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/gallery/{slug}": {
+      "get": {
+        "tags": [
+          "Gallery"
+        ],
+        "summary": "Get gallery entry",
+        "description": "404 when the entry is missing or unpublished.",
+        "operationId": "get_api_v1_gallery_slug",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/GalleryEntry"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "slug path value",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/gallery": {
+      "get": {
+        "tags": [
+          "Gallery"
+        ],
+        "summary": "List all gallery entries",
+        "description": "Same as List gallery, drafts included.",
+        "operationId": "get_api_v1_admin_gallery",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/GalleryEntry"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "pagination"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "description": "installation, product or other",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "installation",
+                "product",
+                "other"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1 to 100",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "Nonnegative offset",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Gallery"
+        ],
+        "summary": "Create gallery entry",
+        "description": "409 for a duplicate slug; 422 for an unknown product_id or image_id, or a video_url that is not YouTube. Media ids are assigned by the server.",
+        "operationId": "post_api_v1_admin_gallery",
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/GalleryEntry"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalleryEntryInput"
+              },
+              "example": {
+                "slug": "home-system-mukono",
+                "kind": "installation",
+                "title": "Home system",
+                "summary": "Panels on the back roof, battery and inverter in the store room.",
+                "story": "Longer text. Blank lines separate paragraphs.",
+                "location": "Mukono",
+                "system_size": "2.4 kW",
+                "completed_on": "2026-11-20",
+                "runs": [
+                  "8 lights",
+                  "a TV",
+                  "phone charging"
+                ],
+                "products": [
+                  {
+                    "product_id": "{{productId}}",
+                    "quantity": 4
+                  }
+                ],
+                "media": [
+                  {
+                    "type": "image",
+                    "stage": "before",
+                    "image_id": "{{imageId}}",
+                    "alt": "Bare iron-sheet roof before the work"
+                  },
+                  {
+                    "type": "video",
+                    "stage": "other",
+                    "video_url": "https://youtu.be/XXXXXXXXXXX",
+                    "caption": "Walk-through"
+                  }
+                ],
+                "featured": false,
+                "published": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/gallery/{id}": {
+      "put": {
+        "tags": [
+          "Gallery"
+        ],
+        "summary": "Replace gallery entry",
+        "description": "Replaces the whole entry. Media get new ids on every write.",
+        "operationId": "put_api_v1_admin_gallery_id",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/GalleryEntry"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id path value",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Optional UUID for retry-safe admin writes",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "adminBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalleryEntryInput"
+              },
+              "example": {
+                "slug": "home-system-mukono",
+                "kind": "installation",
+                "title": "Home system",
+                "summary": "Panels on the back roof, battery and inverter in the store room.",
+                "story": "Longer text. Blank lines separate paragraphs.",
+                "location": "Mukono",
+                "system_size": "2.4 kW",
+                "completed_on": "2026-11-20",
+                "runs": [
+                  "8 lights",
+                  "a TV",
+                  "phone charging"
+                ],
+                "products": [
+                  {
+                    "product_id": "{{productId}}",
+                    "quantity": 4
+                  }
+                ],
+                "media": [
+                  {
+                    "type": "image",
+                    "stage": "before",
+                    "image_id": "{{imageId}}",
+                    "alt": "Bare iron-sheet roof before the work"
+                  },
+                  {
+                    "type": "video",
+                    "stage": "other",
+                    "video_url": "https://youtu.be/XXXXXXXXXXX",
+                    "caption": "Walk-through"
+                  }
+                ],
+                "featured": false,
+                "published": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Gallery"
+        ],
+        "summary": "Delete gallery entry",
+        "description": "Delete gallery entry",
+        "operationId": "delete_api_v1_admin_gallery_id",
+        "responses": {
+          "204": {
+            "description": "No content"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id path value",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Optional UUID for retry-safe admin writes",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "adminBearer": []
           }
         ]
       }
@@ -4754,6 +5233,318 @@
           "status"
         ],
         "additionalProperties": false
+      },
+      "GalleryProduct": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 999
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity"
+        ]
+      },
+      "GalleryMediaInput": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "before",
+              "installed",
+              "night",
+              "other"
+            ],
+            "description": "At most one image each for before, installed and night"
+          },
+          "image_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Required for images: an id from POST /api/v1/images"
+          },
+          "video_url": {
+            "type": "string",
+            "nullable": true,
+            "description": "Required for videos: a YouTube link, stored as https://www.youtube.com/watch?v={id}"
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 120,
+            "nullable": true
+          },
+          "alt": {
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true
+          }
+        },
+        "required": [
+          "type",
+          "stage"
+        ]
+      },
+      "GalleryMedia": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "before",
+              "installed",
+              "night",
+              "other"
+            ],
+            "description": "At most one image each for before, installed and night"
+          },
+          "image_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Required for images: an id from POST /api/v1/images"
+          },
+          "video_url": {
+            "type": "string",
+            "nullable": true,
+            "description": "Required for videos: a YouTube link, stored as https://www.youtube.com/watch?v={id}"
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 120,
+            "nullable": true
+          },
+          "alt": {
+            "type": "string",
+            "maxLength": 200,
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "stage",
+          "image_id",
+          "video_url",
+          "caption",
+          "alt"
+        ]
+      },
+      "GalleryEntryInput": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "installation",
+              "product",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 3
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300,
+            "nullable": true
+          },
+          "story": {
+            "type": "string",
+            "maxLength": 4000,
+            "nullable": true,
+            "description": "Blank lines separate paragraphs"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 80,
+            "nullable": true,
+            "description": "Town or district only"
+          },
+          "system_size": {
+            "type": "string",
+            "maxLength": 60,
+            "nullable": true
+          },
+          "completed_on": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "maxItems": 12
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryProduct"
+            },
+            "maxItems": 20
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryMediaInput"
+            },
+            "maxItems": 24
+          }
+        },
+        "required": [
+          "slug",
+          "kind",
+          "title"
+        ]
+      },
+      "GalleryEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "installation",
+              "product",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 3
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300,
+            "nullable": true
+          },
+          "story": {
+            "type": "string",
+            "maxLength": 4000,
+            "nullable": true,
+            "description": "Blank lines separate paragraphs"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 80,
+            "nullable": true,
+            "description": "Town or district only"
+          },
+          "system_size": {
+            "type": "string",
+            "maxLength": 60,
+            "nullable": true
+          },
+          "completed_on": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "maxItems": 12
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryProduct"
+            },
+            "maxItems": 20
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GalleryMedia"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "kind",
+          "title",
+          "summary",
+          "story",
+          "location",
+          "system_size",
+          "completed_on",
+          "runs",
+          "products",
+          "featured",
+          "published",
+          "media",
+          "created_at",
+          "updated_at"
+        ]
       },
       "WebhookPayload": {
         "type": "object",

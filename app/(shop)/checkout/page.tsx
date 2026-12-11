@@ -11,18 +11,7 @@ import { ugx } from '@/lib/format';
 import { placeOrder } from '@/lib/orders/actions';
 import { NetworkHint } from '@/components/client/network-hint';
 import { mobileMoneyEnabled } from '@/lib/payments/mobile-money';
-import {
-  ArrowRight,
-  Banknote,
-  Check,
-  ChevronRight,
-  CircleAlert,
-  KeyRound,
-  Lock,
-  PackageCheck,
-  ShieldCheck,
-  Smartphone,
-} from 'lucide-react';
+import { ArrowRight, Banknote, Check, ChevronRight, CircleAlert, KeyRound, Lock, PackageCheck, ShieldCheck, Smartphone } from 'lucide-react';
 
 const ERRORS: Record<string, string> = {
   details: 'Check your name, phone number (07XX XXX XXX) and delivery address.',
@@ -273,7 +262,7 @@ async function CheckoutContent({ searchParams }: Props) {
             </p>
           )}
           <Link href="/cart" className="text-link">
-            Edit cart <span aria-hidden="true">→</span>
+            Edit cart <ArrowRight aria-hidden="true" />
           </Link>
         </aside>
       </div>

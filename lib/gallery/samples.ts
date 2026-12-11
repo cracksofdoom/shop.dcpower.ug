@@ -13,7 +13,6 @@ function frame(id: string, stage: MediaStage, type: 'image' | 'video' = 'image')
     stage,
     image: null,
     youtubeId: null,
-    file: null,
     caption: type === 'video' ? 'Sample walk-through' : null,
     alt: null,
   };
@@ -23,7 +22,7 @@ export function sampleEntries(products: Product[]): GalleryEntry[] {
   const kit = products
     .filter((product) => product.active && product.price != null)
     .slice(0, 2)
-    .map((product, index) => ({ productId: product.id, slug: null, quantity: index === 0 ? 4 : 1 }));
+    .map((product, index) => ({ productId: product.id, quantity: index === 0 ? 4 : 1 }));
   const base = {
     story: null,
     completedOn: null,

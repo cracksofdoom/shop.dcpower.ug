@@ -7,6 +7,7 @@ import { brandSlug } from '@/lib/catalog/refine';
 import { Suspense } from 'react';
 import { ProductCard, ProductCardSkeleton } from '@/components/product-card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ArrowRight } from 'lucide-react';
 
 type Props = { params: Promise<{ category: string }> };
 const PER_PAGE = 24;
@@ -83,8 +84,8 @@ async function CategoryContent({ params }: Props) {
             <div className="sort-links" aria-label="Sort and filter products">
               <span>Sort:</span>
               <Link href={`/c/${slug}/sort-newest`}>Newest</Link>
-              <Link href={`/c/${slug}/sort-price-asc`}>Price ↑</Link>
-              <Link href={`/c/${slug}/sort-price-desc`}>Price ↓</Link>
+              <Link href={`/c/${slug}/sort-price-asc`}>Lowest price</Link>
+              <Link href={`/c/${slug}/sort-price-desc`}>Highest price</Link>
               <Link href={`/c/${slug}/stock-in`}>In stock</Link>
             </div>
           </div>
@@ -104,7 +105,7 @@ async function CategoryContent({ params }: Props) {
             <nav className="pagination" aria-label="Product pages">
               <span>Page 1 of {pages}</span>
               <Link href={`/c/${slug}/p-2`} rel="next">
-                Next →
+                Next <ArrowRight aria-hidden="true" />
               </Link>
             </nav>
           )}

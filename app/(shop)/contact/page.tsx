@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Contact DC Power',
@@ -31,7 +32,7 @@ export default function ContactPage() {
               className="button"
               href={`https://wa.me/${number}?text=${encodeURIComponent('Hello DC Power, I need help choosing a solar product.')}`}
             >
-              Chat on WhatsApp <span aria-hidden="true">↗</span>
+              Chat on WhatsApp <ArrowUpRight aria-hidden="true" />
             </a>
           ) : (
             <p className="contact-config-note">Contact details will appear here once configured.</p>
@@ -44,7 +45,7 @@ export default function ContactPage() {
             order.
           </p>
           <Link href="/account" className="text-link">
-            Visit your account <span aria-hidden="true">→</span>
+            Visit your account <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       </section>

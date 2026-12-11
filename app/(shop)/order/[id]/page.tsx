@@ -9,6 +9,7 @@ import { PaymentPanel } from '@/components/payment-panel';
 import { paymentLabel, paymentStage } from '@/lib/payments/methods';
 import { readPaymentFlash } from '@/lib/payments/flash';
 import { Suspense } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Order status',
@@ -27,7 +28,7 @@ async function OrderContent({ params }: Props) {
         <h1>Order access unavailable</h1>
         <p>Use the same browser you placed the order with, or contact our team for help.</p>
         <Link href="/contact" className="text-link">
-          Contact us <span aria-hidden="true">→</span>
+          Contact us <ArrowRight aria-hidden="true" />
         </Link>
       </main>
     );
@@ -97,7 +98,7 @@ async function OrderContent({ params }: Props) {
       </div>
       <p>
         <Link href="/search" className="text-link">
-          Continue shopping <span aria-hidden="true">→</span>
+          Continue shopping <ArrowRight aria-hidden="true" />
         </Link>
       </p>
     </main>

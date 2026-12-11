@@ -1,65 +1,40 @@
 import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
+import { api, requireApiData } from '@/lib/api/client';
 import { getAllProducts, type Product } from '@/lib/catalog/data';
-import { LOCAL_GALLERY } from './local';
-import { imageSrc, normalizeEntry, videoFile, youtubeId } from './media';
+import { normalizeEntry } from './media';
 import { sampleEntries } from './samples';
-import type { ApiGalleryList, GalleryEntry, GalleryKind, GalleryView } from './types';
+import type { GalleryEntry, GalleryKind, GalleryView } from './types';
 
-const baseUrl = (process.env.API_BASE_URL ?? 'http://localhost:5000').replace(/\/$/, '');
-
-export type GallerySource = 'api' | 'local' | 'samples';
+export type GallerySource = 'api' | 'samples';
 
 /**
- * Published entries from GET /api/v1/gallery. A 404 on the first page means the route is not
- * live yet (docs/api/gallery.md), so the caller falls back to the local list. Any other failure
- * throws, so a cached gallery is never replaced by an empty one during an outage.
+ * Published entries from GET /api/v1/gallery, in the API's order: featured first, then the most
+ * recently finished. Any failure throws, so a cached gallery is never replaced by an empty one
+ * during an outage.
  */
-async function fetchApiGallery(): Promise<GalleryEntry[] | null> {
+async function fetchApiGallery(): Promise<GalleryEntry[]> {
   const entries: GalleryEntry[] = [];
   for (let offset = 0; ; offset += 100) {
-    const response = await fetch(`${baseUrl}/api/v1/gallery?limit=100&offset=${offset}`, {
-      signal: AbortSignal.timeout(4000),
+    const { data, response } = await api.GET('/api/v1/gallery', {
+      params: { query: { limit: 100, offset } },
     });
-    if (response.status === 404 && offset === 0) return null;
-    if (!response.ok) throw new Error(`Gallery list failed with status ${response.status}`);
-    const page = (await response.json()) as ApiGalleryList;
+    const page = requireApiData(data, response.status, 'Gallery list');
     entries.push(...page.data.filter((entry) => entry.published).map(normalizeEntry));
-    if (!page.pagination.has_more) return entries;
+    if (!page.pagination.has_more || offset > 5000) return entries;
   }
-}
-
-/** Local entries are typed by hand, so their media paths and video links get the API's checks. */
-function checkLocal(entry: GalleryEntry): GalleryEntry {
-  return {
-    ...entry,
-    media: entry.media
-      .map((item) => ({
-        ...item,
-        image: imageSrc(item.image),
-        youtubeId: item.type === 'video' ? youtubeId(item.youtubeId) : null,
-        file: item.type === 'video' ? videoFile(item.file) : null,
-      }))
-      .filter((item) => (item.type === 'image' ? item.image : item.youtubeId || item.file)),
-  };
-}
-
-function byStory(a: GalleryEntry, b: GalleryEntry): number {
-  if (a.featured !== b.featured) return a.featured ? -1 : 1;
-  return (b.completedOn ?? '').localeCompare(a.completedOn ?? '');
 }
 
 async function loadGallery(): Promise<{ entries: GalleryEntry[]; source: GallerySource }> {
   'use cache';
   cacheLife('content');
   cacheTag('gallery');
-  const fromApi = await fetchApiGallery();
-  if (fromApi) return { entries: fromApi.sort(byStory), source: 'api' };
-  const local = LOCAL_GALLERY.map(checkLocal).sort(byStory);
-  if (local.length === 0 && process.env.NODE_ENV === 'development') {
+  const entries = await fetchApiGallery();
+  // Development only: with nothing published yet, drawn samples show the layout.
+  if (entries.length === 0 && process.env.NODE_ENV === 'development') {
     return { entries: sampleEntries(await getAllProducts()), source: 'samples' };
   }
-  return { entries: local, source: 'local' };
+  return { entries, source: 'api' };
 }
 
 export async function getGallery(): Promise<{ entries: GalleryEntry[]; source: GallerySource }> {
@@ -115,10 +90,7 @@ export async function resolveKit(entry: GalleryEntry): Promise<KitLine[]> {
   const lines: KitLine[] = [];
   for (const item of entry.kit) {
     const product = products.find(
-      (candidate) =>
-        candidate.active &&
-        ((item.productId && candidate.id === item.productId) ||
-          (item.slug && candidate.slug === item.slug)),
+      (candidate) => candidate.active && candidate.id === item.productId,
     );
     if (product) lines.push({ product, quantity: item.quantity });
   }

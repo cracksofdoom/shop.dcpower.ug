@@ -8,21 +8,26 @@ export function GalleryFrame({
   media,
   sizes,
   label = true,
+  load,
 }: {
   entry: GalleryEntry;
   media: GalleryMedia;
   sizes: string;
   label?: boolean;
+  /** Above the fold on arrival: `high` marks the page's largest image, fetched first. */
+  load?: 'eager' | 'high';
 }) {
   const stage = STAGE_LABEL[media.stage];
   return (
-    <figure className="frame">
+    <figure className={`frame frame--${media.stage}`}>
       {media.image ? (
         <Image
           src={media.image}
           alt={media.alt ?? `${entry.title}: ${stage.toLowerCase()}`}
           fill
           sizes={sizes}
+          loading={load ? 'eager' : undefined}
+          fetchPriority={load === 'high' ? 'high' : undefined}
           unoptimized
           className="frame__image"
         />

@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T07:03:10.806302+00:00",
+  "title": "Design System: DC Power Uganda",
+  "extensions": {
+    "colorMeta": {
+      "dc-blue": {
+        "role": "primary",
+        "displayName": "DC Blue",
+        "canonical": "#036bb3",
+        "tonalRamp": [
+          "#011f36",
+          "#023d66",
+          "#02588f",
+          "#036bb3",
+          "#3a8cc8",
+          "#7fb4dc",
+          "#bcd8ee",
+          "#e7f1f9"
+        ]
+      },
+      "dc-blue-strong": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "#02588f",
+        "tonalRamp": [
+          "#011f36",
+          "#023d66",
+          "#02588f",
+          "#036bb3",
+          "#3a8cc8",
+          "#7fb4dc",
+          "#bcd8ee",
+          "#e7f1f9"
+        ]
+      },
+      "dc-blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Blue",
+        "canonical": "#023d66",
+        "tonalRamp": [
+          "#011f36",
+          "#023d66",
+          "#02588f",
+          "#036bb3",
+          "#3a8cc8",
+          "#7fb4dc",
+          "#bcd8ee",
+          "#e7f1f9"
+        ]
+      },
+      "dc-blue-tint": {
+        "role": "primary",
+        "displayName": "Blue Tint",
+        "canonical": "#e7f1f9",
+        "tonalRamp": [
+          "#011f36",
+          "#023d66",
+          "#02588f",
+          "#036bb3",
+          "#3a8cc8",
+          "#7fb4dc",
+          "#bcd8ee",
+          "#e7f1f9"
+        ]
+      },
+      "sky": {
+        "role": "primary",
+        "displayName": "Sky",
+        "canonical": "#0188cc",
+        "tonalRamp": [
+          "#00253a",
+          "#004468",
+          "#006699",
+          "#0188cc",
+          "#3ea6dc",
+          "#86c7ea",
+          "#c2e3f5",
+          "#eaf6fc"
+        ]
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "Sun Yellow",
+        "canonical": "#fdc62f",
+        "tonalRamp": [
+          "#4a3504",
+          "#7a5806",
+          "#b98a0c",
+          "#fbb339",
+          "#fdc62f",
+          "#fed873",
+          "#ffe9a8",
+          "#fff5d6"
+        ]
+      },
+      "sun-strong": {
+        "role": "secondary",
+        "displayName": "Deep Sun",
+        "canonical": "#fbb339",
+        "tonalRamp": [
+          "#4a3504",
+          "#7a5806",
+          "#b98a0c",
+          "#fbb339",
+          "#fdc62f",
+          "#fed873",
+          "#ffe9a8",
+          "#fff5d6"
+        ]
+      },
+      "sun-tint": {
+        "role": "secondary",
+        "displayName": "Sun Tint",
+        "canonical": "#fff5d6",
+        "tonalRamp": [
+          "#4a3504",
+          "#7a5806",
+          "#b98a0c",
+          "#fbb339",
+          "#fdc62f",
+          "#fed873",
+          "#ffe9a8",
+          "#fff5d6"
+        ]
+      },
+      "navy-ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#0b1e33",
+        "tonalRamp": [
+          "#050e19",
+          "#0b1e33",
+          "#16304d",
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#e6edf3"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4a5d73",
+        "tonalRamp": [
+          "#050e19",
+          "#0b1e33",
+          "#16304d",
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#e6edf3"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#dce4ec",
+        "tonalRamp": [
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#c9d6e3",
+          "#dce4ec",
+          "#e6edf3",
+          "#f3f6fa"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e6edf3",
+        "tonalRamp": [
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#c9d6e3",
+          "#dce4ec",
+          "#e6edf3",
+          "#f3f6fa"
+        ]
+      },
+      "chip-line": {
+        "role": "neutral",
+        "displayName": "Chip Line",
+        "canonical": "#c9d6e3",
+        "tonalRamp": [
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#c9d6e3",
+          "#dce4ec",
+          "#e6edf3",
+          "#f3f6fa"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#c9d6e3",
+          "#dce4ec",
+          "#e6edf3",
+          "#f3f6fa"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#f3f6fa",
+        "tonalRamp": [
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#c9d6e3",
+          "#dce4ec",
+          "#e6edf3",
+          "#f3f6fa"
+        ]
+      },
+      "secondary-wash": {
+        "role": "neutral",
+        "displayName": "Secondary Wash",
+        "canonical": "#edf2f7",
+        "tonalRamp": [
+          "#2c4560",
+          "#4a5d73",
+          "#7d8da0",
+          "#b7c5d3",
+          "#c9d6e3",
+          "#dce4ec",
+          "#e6edf3",
+          "#f3f6fa"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success Green",
+        "canonical": "#17803d",
+        "tonalRamp": [
+          "#06260f",
+          "#0b4720",
+          "#11652d",
+          "#17803d",
+          "#3fa35f",
+          "#7cc593",
+          "#b9e2c5",
+          "#e8f6ec"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning Orange",
+        "canonical": "#ee8a2b",
+        "tonalRamp": [
+          "#3b1e05",
+          "#8a4b0f",
+          "#c06a19",
+          "#ee8a2b",
+          "#f3a75e",
+          "#f8c695",
+          "#fbe0c6",
+          "#fef3e8"
+        ]
+      },
+      "warning-ink": {
+        "role": "status",
+        "displayName": "Warning Ink",
+        "canonical": "#8a4b0f",
+        "tonalRamp": [
+          "#3b1e05",
+          "#8a4b0f",
+          "#c06a19",
+          "#ee8a2b",
+          "#f3a75e",
+          "#f8c695",
+          "#fbe0c6",
+          "#fef3e8"
+        ]
+      },
+      "destructive": {
+        "role": "status",
+        "displayName": "Brick Red",
+        "canonical": "#c2412d",
+        "tonalRamp": [
+          "#3a120b",
+          "#6e2217",
+          "#9a3322",
+          "#c2412d",
+          "#d6705f",
+          "#e7a397",
+          "#f3d0ca",
+          "#fbefed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only, white on DC blue; the last line in sun yellow at 520."
+      },
+      "headline-page": {
+        "displayName": "Page Headline",
+        "purpose": "Shop, search, checkout and info page titles."
+      },
+      "headline-gallery": {
+        "displayName": "Gallery Headline",
+        "purpose": "Gallery h1 and entry-page titles; the heaviest heading in the system."
+      },
+      "headline-section": {
+        "displayName": "Section Headline",
+        "purpose": "Section headings on home and product pages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel, help-band and gallery sub-headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at 16px/1.5."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Captions, metadata, footer links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, nav, form labels, frame stage pills."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Tabular UGX amounts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "surface-ring",
+        "value": "0 0 0 1px rgb(11 30 51 / 0.07)",
+        "purpose": "Resting edge of white cards, tiles and fieldsets in place of a border."
+      },
+      {
+        "name": "soft",
+        "value": "0 10px 30px -18px rgb(11 30 51 / 0.35)",
+        "purpose": "Category tile hover, with a 35% blue ring."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 22px 44px -22px rgb(11 30 51 / 0.38)",
+        "purpose": "Product card hover with a 2px lift."
+      },
+      {
+        "name": "float",
+        "value": "0 24px 48px -28px rgb(11 30 51 / 0.45)",
+        "purpose": "Floating panels; search suggestions and sign-in card use deeper variants."
+      },
+      {
+        "name": "button-blue",
+        "value": "0 8px 20px -10px rgb(3 107 179 / 0.75)",
+        "purpose": "Primary button, tinted its own colour."
+      },
+      {
+        "name": "button-sun",
+        "value": "0 10px 24px -12px rgb(253 198 47 / 0.7)",
+        "purpose": "Sun button."
+      },
+      {
+        "name": "button-ink",
+        "value": "0 10px 22px -12px rgb(11 30 51 / 0.7)",
+        "purpose": "Ink button."
+      },
+      {
+        "name": "play-disc",
+        "value": "0 6px 18px rgb(11 30 51 / 0.35)",
+        "purpose": "Lifts the video play disc off any poster."
+      },
+      {
+        "name": "focus-glow",
+        "value": "inset 0 0 0 1px rgb(3 107 179 / 0.5), 0 0 0 4px rgb(3 107 179 / 0.12)",
+        "purpose": "Focused search and form inputs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Press, hover-arrow and pop-in transitions."
+      },
+      {
+        "name": "press",
+        "value": "transform 120ms; scale(0.97)",
+        "purpose": "Active feedback on buttons, tiles and pagination."
+      },
+      {
+        "name": "hover-colour",
+        "value": "160ms ease",
+        "purpose": "Background, colour and ring changes."
+      },
+      {
+        "name": "night-warm",
+        "value": "filter brightness(0.62) saturate(0.45) to none; view-timeline (inline entry 25%-100% on phones, block entry 0%-cover 40% at 900px+); 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s delay when loaded in view",
+        "purpose": "The after-dark frame warms into its lights; none under prefers-reduced-motion."
+      },
+      {
+        "name": "story-track",
+        "value": "scroll-timeline --story x, translateX((frames - 1) * 28px)",
+        "purpose": "Progress dash follows the phone frame strip."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "chips-compact",
+        "value": "600px"
+      },
+      {
+        "name": "phone",
+        "value": "720px"
+      },
+      {
+        "name": "desktop",
+        "value": "900px"
+      },
+      {
+        "name": "single-column-commerce",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "DC blue pill for the main action on white grounds; links and add-to-cart.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/></svg>Add this kit to cart</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:600;letter-spacing:-0.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:transform 120ms cubic-bezier(0.22,1,0.36,1),background-color 160ms ease,box-shadow 160ms ease;background:#036bb3;color:#fff;box-shadow:0 8px 20px -10px rgb(3 107 179 / 0.75);} .ds-btn-primary:hover{background:#02588f;} .ds-btn-primary:active{transform:scale(0.97);} .ds-btn-primary:focus-visible{outline:2px solid #036bb3;outline-offset:2px;}"
+    },
+    {
+      "name": "Sun Button",
+      "kind": "button",
+      "refersTo": "button-sun",
+      "description": "Sun yellow pill with ink text: the single hero-level action on a blue or ink field.",
+      "html": "<div style=\"background:#036bb3;padding:24px;border-radius:14px;display:inline-block\"><button class=\"ds-btn-sun\">Shop solar panels<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-btn-sun{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:600;letter-spacing:-0.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:transform 120ms cubic-bezier(0.22,1,0.36,1),background-color 160ms ease,box-shadow 160ms ease;background:#fdc62f;color:#0b1e33;box-shadow:0 10px 24px -12px rgb(253 198 47 / 0.7);} .ds-btn-sun:hover{background:#fbb339;} .ds-btn-sun:active{transform:scale(0.97);} .ds-btn-sun:focus-visible{outline:2px solid #fdc62f;outline-offset:2px;}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Navy pill; the footer call-to-action button on the sun band.",
+      "html": "<div style=\"background:#fdc62f;padding:24px;border-radius:28px;display:inline-block\"><button class=\"ds-btn-ink\">Talk to our team<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:600;letter-spacing:-0.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:transform 120ms cubic-bezier(0.22,1,0.36,1),background-color 160ms ease,box-shadow 160ms ease;background:#0b1e33;color:#fff;box-shadow:0 10px 22px -12px rgb(11 30 51 / 0.7);} .ds-btn-ink:hover{background:#16304d;} .ds-btn-ink:active{transform:scale(0.97);} .ds-btn-ink:focus-visible{outline:2px solid #0b1e33;outline-offset:2px;}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Wash pill with a faint ring for secondary actions.",
+      "html": "<button class=\"ds-btn-quiet\">View all orders</button>",
+      "css": ".ds-btn-quiet{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border:0;border-radius:999px;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:15px;font-weight:600;letter-spacing:-0.01em;line-height:1;white-space:nowrap;cursor:pointer;transition:transform 120ms cubic-bezier(0.22,1,0.36,1),background-color 160ms ease,box-shadow 160ms ease;background:#f3f6fa;color:#0b1e33;box-shadow:inset 0 0 0 1px rgb(11 30 51 / 0.08);} .ds-btn-quiet:hover{background:#edf2f7;} .ds-btn-quiet:active{transform:scale(0.97);} .ds-btn-quiet:focus-visible{outline:2px solid #036bb3;outline-offset:2px;}"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "48px wash field with a ring; turns white with a blue halo on focus.",
+      "html": "<label class=\"ds-field\"><span>Phone number</span><input class=\"ds-input\" type=\"tel\" placeholder=\"07XX XXX XXX\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;font-size:14px;font-weight:600;color:#0b1e33;width:300px;} .ds-input{height:48px;padding:0 16px;border:0;border-radius:14px;background:#f3f6fa;box-shadow:inset 0 0 0 1px rgb(11 30 51 / 0.08);color:#0b1e33;font:400 16px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;transition:box-shadow 160ms ease,background-color 160ms ease;} .ds-input:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1px rgb(3 107 179 / 0.6),0 0 0 4px rgb(3 107 179 / 0.12);}"
+    },
+    {
+      "name": "Gallery Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "36px pill links that wrap; the active view is solid navy.",
+      "html": "<nav class=\"ds-chips\"><a class=\"ds-chip\" aria-current=\"page\" href=\"#\">Installations <span>4</span></a><a class=\"ds-chip\" href=\"#\">Products <span>6</span></a><a class=\"ds-chip\" href=\"#\">Videos <span>2</span></a><a class=\"ds-chip\" href=\"#\">Other</a></nav>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:6px;} .ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px #c9d6e3;color:#0b1e33;font:600 14px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;text-decoration:none;transition:background-color 160ms ease,box-shadow 160ms ease;} .ds-chip span{color:#4a5d73;font-size:12px;font-variant-numeric:tabular-nums;} .ds-chip:hover{background:#f3f6fa;} .ds-chip:focus-visible{outline:2px solid #036bb3;outline-offset:2px;} .ds-chip[aria-current=page]{background:#0b1e33;box-shadow:none;color:#fff;} .ds-chip[aria-current=page] span{color:rgb(255 255 255 / 0.78);}"
+    },
+    {
+      "name": "Stage Frame",
+      "kind": "custom",
+      "refersTo": "frame",
+      "description": "Signature gallery frame: 14px corners, white stage label bottom left; the after-dark frame warms on view.",
+      "html": "<div class=\"ds-frames\"><figure class=\"ds-frame ds-frame--day\"><figcaption class=\"ds-frame__label\">Installed</figcaption></figure><figure class=\"ds-frame ds-frame--night\"><figcaption class=\"ds-frame__label\">After dark</figcaption></figure></div>",
+      "css": ".ds-frames{display:flex;gap:12px;} .ds-frame{position:relative;margin:0;width:220px;aspect-ratio:6/5;overflow:hidden;border-radius:14px;background:#f3f6fa;} .ds-frame--day{background:linear-gradient(#8fb8da,#c9deee 55%,#7a4b3a 55%);} .ds-frame--night{background:radial-gradient(30% 30% at 50% 82%,rgb(253 198 47 / 0.55),transparent 70%),linear-gradient(#071425,#132a47 55%,#22303d 55%);filter:brightness(0.62) saturate(0.45);transition:filter 1.2s cubic-bezier(0.16,1,0.3,1) 0.3s;} .ds-frame--night:hover{filter:none;} .ds-frame__label{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:8px;background:#fff;color:#0b1e33;font:750 13px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;} @media (prefers-reduced-motion: reduce){.ds-frame--night{transition:none;}}"
+    },
+    {
+      "name": "Kit Row",
+      "kind": "custom",
+      "refersTo": "kit-row-thumb",
+      "description": "Product used in an installation: thumbnail, name over ×N in this system, tabular line total with the unit price beneath.",
+      "html": "<ul class=\"ds-kit\"><li class=\"ds-kit__row\"><span class=\"ds-kit__thumb\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"1\"/><path d=\"M9 7v10M15 7v10M3 12h18\"/></svg></span><span class=\"ds-kit__name\"><a href=\"#\">100 W solar panel</a><small>×4 in this system</small></span><span class=\"ds-kit__price\">UGX 2,000<small>UGX 500 each</small></span></li></ul>",
+      "css": ".ds-kit{margin:0;padding:0;list-style:none;width:340px;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;} .ds-kit__row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding-block:8px;border-top:1px solid #e6edf3;} .ds-kit__thumb{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#f3f6fa;color:#036bb3;} .ds-kit__name{display:flex;flex-direction:column;font-size:14px;font-weight:650;line-height:1.3;} .ds-kit__name a{color:#0b1e33;text-decoration:none;} .ds-kit__name a:hover{color:#036bb3;text-decoration:underline;text-underline-offset:0.18em;} .ds-kit__name small{color:#4a5d73;font-size:12.5px;font-weight:450;font-variant-numeric:tabular-nums;} .ds-kit__price{display:flex;flex-direction:column;align-items:flex-end;font-size:14px;font-weight:750;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;color:#0b1e33;} .ds-kit__price small{color:#4a5d73;font-size:12px;font-weight:450;}"
+    },
+    {
+      "name": "Header Action",
+      "kind": "nav",
+      "refersTo": "button-quiet",
+      "description": "44px pill nav action with a stroked icon; the cart count is a sun pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/></svg>Account</a><a class=\"ds-nav__item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/></svg>Cart<span class=\"ds-nav__count\">3</span></a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;} .ds-nav__item{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:#0b1e33;font:600 14px system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;text-decoration:none;transition:background-color 160ms ease,transform 120ms cubic-bezier(0.22,1,0.36,1);} .ds-nav__item:hover{background:rgb(11 30 51 / 0.05);} .ds-nav__item:active{transform:scale(0.96);} .ds-nav__item:focus-visible{outline:2px solid #036bb3;outline-offset:2px;} .ds-nav__count{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fdc62f;color:#0b1e33;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Blue Panel, Warm Light",
+    "overview": "The system is the logo laid out as an interface. DC blue does the work: links, primary actions, the active state, the home hero field. The sun yellow is the warm exception. It is the one call to action that matters on a page, the cart count, the selection highlight, the light in an after-dark photo and the video play disc. Everything else is navy ink on white or on a cool wash (#f3f6fa), held together by hairlines and soft rings rather than borders. The look is clean retail, not industrial-tech. The earlier green palette is retired.\n\nThe site is built for mid-range Android phones on metered data, and the visual system shows it. Type is the system sans, deliberately: no web font download, only weight and tracking for character. Depth comes from 1px rings and soft drop shadows with a negative spread, never from blur or glass. Imagery is real product photography or real installation photos. Until those exist, development builds show CSS-drawn placeholders tagged \"Sample\". The only illustration is the product art fallback icon and the home hero's exploded solar panel.\n\nEach surface has its own density. The home page persuades (a blue hero field, an exploded-panel animation, category tiles). The gallery is an experience page (white ground, frames as large as the screen allows, the after-dark frame as its signature moment). Product, cart, checkout and documents are operate or read pages (wash panels, tabular prices, explicit stock dots). The admin console is shadcn on the same tokens.",
+    "keyCharacteristics": [
+      "Blue carries the interface. Yellow appears once or twice per screen, as fill only.",
+      "Navy ink (#0b1e33), never pure black, for text, dark buttons and the active chip.",
+      "Rounded shapes everywhere: pill controls, 14px frames and inputs, 20 to 32px panels.",
+      "A 1px navy ring (7% opacity) instead of borders. Shadows are soft, negative-spread, and tinted navy, or tinted the colour of the button that casts them.",
+      "System sans, set heavy (700 to 800) and tight (-0.03 to -0.04em) for headings.",
+      "Prices are always tabular figures, set in UGX."
+    ],
+    "rules": [
+      {
+        "name": "The Sun Is a Light Rule",
+        "body": "Yellow is a fill or a light source, never text on white. Use it for no more than one primary action per screen (the footer band, a hero button), for small counters and badges, and for light inside imagery. On a blue field it may set large display type, as the hero's accent line does.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Black Rule",
+        "body": "Dark means navy ink (#0b1e33). Dark hover goes to #16304d. No #000 text or fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heavy and Tight Rule",
+        "body": "Headings use weights 700 to 800 with -0.03 to -0.04em tracking and `text-wrap: balance`. Text that is not a heading stays at weight 400 to 650.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every UGX amount, quantity and count uses tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ring Not Border Rule",
+        "body": "Edges are drawn with an inset or outer 1px box-shadow ring, not with `border`. The only real borders are hairline dividers (kit rows, doc lists, help band, footer).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Lift Rule",
+        "body": "Shadows are soft, negative-spread and tinted navy (or tinted the button's own colour). No hard offset shadows with zero blur, and no glows on surfaces that do nothing.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use DC blue (#036bb3) for every link, primary action, focus outline and active indicator.",
+      "**Do** keep sun yellow (#fdc62f) to fills, counters, light in imagery and one hero-level action per screen, always with navy ink text.",
+      "**Do** draw edges with the 1px surface ring (`0 0 0 1px rgb(11 30 51 / 0.07)`) and separate list rows with hairlines (#e6edf3).",
+      "**Do** set headings at weight 700 to 800 with -0.03 to -0.04em tracking in the system sans, and set every price in tabular figures.",
+      "**Do** make every tap target at least 44px (buttons, header actions, kit thumbnails, add-to-cart circles). Gallery filter chips are 36px, the one exception.",
+      "**Do** use lucide icons, inlined at 16 to 24px with stroke widths of 1.75 to 2.25.",
+      "**Do** give every motion a reduced-motion fallback, and press feedback (scale 0.97) on `:active`.",
+      "**Do** label development placeholders \"Sample\" with the white top-left tag, and keep them out of production."
+    ],
+    "donts": [
+      "**Don't** add eyebrow or kicker labels above headings.",
+      "**Don't** use Unicode glyphs (arrows, checks, stars, bullets) as icons. Use lucide SVGs or CSS dots.",
+      "**Don't** use glass, backdrop blur or translucent frosted panels as decoration.",
+      "**Don't** use hard offset shadows with zero blur, or pure black text or fills.",
+      "**Don't** set sun yellow text on white, or use yellow for links.",
+      "**Don't** load a web font for display type. The system stack is deliberate.",
+      "**Don't** bring back the retired green palette."
+    ]
+  }
+}

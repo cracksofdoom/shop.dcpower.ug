@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Terms of sale',
@@ -31,7 +32,7 @@ export default function TermsPage() {
           team if you need help before placing an order.
         </p>
         <Link href="/contact" className="text-link">
-          Contact us <span aria-hidden="true">→</span>
+          Contact us <ArrowRight aria-hidden="true" />
         </Link>
       </section>
     </main>

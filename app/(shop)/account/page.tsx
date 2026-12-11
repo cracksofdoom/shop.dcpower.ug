@@ -4,7 +4,7 @@ import { api } from '@/lib/api/client';
 import { getCustomerToken } from '@/lib/auth/session';
 import { logout } from '@/lib/auth/actions';
 import { Suspense } from 'react';
-import { FileText, LogOut, MessagesSquare, Package } from 'lucide-react';
+import { ArrowRight, FileText, LogOut, MessagesSquare, Package } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Your account',
@@ -19,7 +19,7 @@ async function AccountContent() {
         <p>Sign in to view orders linked to your account, or continue shopping as a guest.</p>
         <div className="account-actions">
           <Link href="/account/login" className="button">
-            Sign in <span aria-hidden="true">→</span>
+            Sign in <ArrowRight aria-hidden="true" />
           </Link>
           <Link href="/account/register" className="button button--outline">
             Create an account
@@ -36,7 +36,7 @@ async function AccountContent() {
         <h1>Sign in again</h1>
         <p>Your session has expired.</p>
         <Link href="/account/login" className="text-link">
-          Sign in <span aria-hidden="true">→</span>
+          Sign in <ArrowRight aria-hidden="true" />
         </Link>
       </main>
     );

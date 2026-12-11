@@ -1,6 +1,6 @@
 # DC Power Uganda storefront
 
-Next.js storefront for the DC Power Shop API. The API remains the source of truth for products, inventory, orders, customer accounts and documents.
+Next.js storefront for the DC Power Shop API. The API remains the source of truth for products, inventory, orders, customer accounts, documents and the gallery.
 
 ## Local development
 

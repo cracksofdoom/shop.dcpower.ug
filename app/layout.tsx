@@ -9,7 +9,9 @@ export const metadata: Metadata = {
   description:
     'Shop solar panels, batteries, inverters, solar lights and power equipment in Uganda. Practical products and support for homes and businesses.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://shop.dcpower.ug'),
+  // The share image is app/opengraph-image.png (from og.png): square, so cards use the summary size.
   openGraph: { type: 'website', locale: 'en_UG', siteName: 'DC Power Uganda' },
+  twitter: { card: 'summary' },
 };
 
 export const viewport: Viewport = { themeColor: '#0b1e33' };

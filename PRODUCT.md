@@ -35,7 +35,7 @@ Success means a household on a phone quickly finds a system or part that fits, t
 
 ## Capabilities and Constraints
 
-- **API.** The Rust DC Power Shop API is the source of truth for products, stock, orders, payments, customers and documents. Its contract is `openapi.json`; never invent fields. Categories are a fixed enum in that contract.
+- **API.** The Rust DC Power Shop API is the source of truth for products, stock, orders, payments, customers, documents and the gallery. Its contract is `openapi.json`; never invent fields. Categories are a fixed enum in that contract.
 - **Image uploads.** Admins upload images through `POST /api/v1/images` (JPEG, PNG or WebP, at most 5 MiB). The storefront serves them through `/shop-image/{id}`. The API has no video or gallery routes yet.
 - **Performance budgets** (from `skill.md`):
   - CSS under 25 KB compressed in total.

@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
     pages: { stale: 30, revalidate: 600, expire: 86400 },
     content: { stale: 300, revalidate: 3600, expire: 604800 },
   },
+  async redirects() {
+    // Installations are the gallery's default view, so they live at /gallery itself.
+    return [{ source: "/gallery/installations", destination: "/gallery", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: [

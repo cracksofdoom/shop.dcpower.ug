@@ -11,6 +11,7 @@ import { getGallery, getGalleryEntry, kindToView } from '@/lib/gallery/data';
 import { storyFrames, videosOf } from '@/lib/gallery/media';
 import { GALLERY_VIEWS, type GalleryView } from '@/lib/gallery/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { SHARE_BASE, SHARE_IMAGE } from '@/lib/share';
 
 type Props = { params: Promise<{ view: string; slug: string }> };
 const PLACEHOLDER = '__none__';
@@ -35,12 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/gallery/${view}/${entry.slug}` },
     robots: entry.sample ? { index: false, follow: false } : undefined,
     openGraph: {
+      ...SHARE_BASE,
       type: 'article',
-      locale: 'en_UG',
-      siteName: 'DC Power Uganda',
       title: entry.title,
       description: entry.summary ?? undefined,
-      ...(cover ? { images: [{ url: cover, alt: entry.title }] } : {}),
+      images: cover ? [{ url: cover, alt: entry.title }] : [SHARE_IMAGE],
     },
   };
 }
@@ -67,7 +67,7 @@ async function EntryContent({ params }: Props) {
         <span aria-current="page">{entry.title}</span>
       </nav>
 
-      <InstallationStory entry={entry} headingLevel={1} linkTitle={false} />
+      <InstallationStory entry={entry} headingLevel={1} linkTitle={false} lead />
 
       {entry.story && (
         <section className="site-width gallery-entry__story" aria-label="About this job">

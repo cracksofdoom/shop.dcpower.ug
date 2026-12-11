@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { CATEGORIES } from '@/lib/catalog/category';
+import { ArrowRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -12,7 +13,7 @@ export default function NotFound() {
         <p>It may have moved, or the link may be out of date. Try one of our categories.</p>
         <div className="account-actions">
           <Link href="/" className="button">
-            Go to the shop <span aria-hidden="true">→</span>
+            Go to the shop <ArrowRight aria-hidden="true" />
           </Link>
           <Link href="/search" className="text-link">
             Search products
